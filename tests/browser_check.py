@@ -1,7 +1,9 @@
 """Browser smoke check: screenshots + console errors + interactive features.
 
 Run against a local server:  python3 tests/browser_check.py http://127.0.0.1:8791/
+If Playwright cannot download its browser, set CHROMIUM_PATH to a local Chromium binary.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +15,7 @@ OUT.mkdir(exist_ok=True)
 failures: list[str] = []
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
     ctx = browser.new_context(viewport={"width": 1366, "height": 900}, color_scheme="light")
     ctx.grant_permissions(["clipboard-read", "clipboard-write"])
     page = ctx.new_page()
@@ -21,16 +23,19 @@ with sync_playwright() as p:
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(URL, wait_until="networkidle")
-    page.add_style_tag(content=".reveal{opacity:1!important;transform:none!important}")
-    page.screenshot(path=str(OUT / "desktop-light-hero.png"))
-    page.screenshot(path=str(OUT / "desktop-light-full.png"), full_page=True)
+    page.screenshot(path=str(OUT / "desktop-top.png"))
+    page.screenshot(path=str(OUT / "desktop-full.png"), full_page=True)
 
-    # Publication filter: "Journals" leaves exactly the three journal articles visible.
-    page.click("button[data-filter='journal']")
-    visible = page.locator(".pub:not([hidden])").count()
-    if visible != 3:
-        failures.append(f"journal filter shows {visible}, expected 3")
-    page.click("button[data-filter='all']")
+    # Desktop: sidebar sits to the LEFT of the content column (sh-reya.com layout).
+    side = page.locator(".sidebar").bounding_box()
+    main = page.locator(".content").bounding_box()
+    if not side["x"] + side["width"] <= main["x"]:
+        failures.append("desktop: sidebar is not left of the content")
+
+    # Web fonts actually load, at the weights the page uses (600 headings, 400 body).
+    for font in ("600 16px Lora", "400 16px Inter"):
+        if not page.evaluate(f"document.fonts.check('{font}')"):
+            failures.append(f"font not loaded: {font}")
 
     # Copy BibTeX pulls the right entry out of citations.bib.
     page.click("button[data-key='soni2025oralcancer']")
@@ -39,27 +44,22 @@ with sync_playwright() as p:
     if not clip.startswith("@inproceedings{soni2025oralcancer,") or "@article" in clip:
         failures.append(f"bibtex copy wrong: {clip[:80]!r}")
 
-    # Theme toggle flips and persists.
-    page.click(".theme-toggle")
-    if page.evaluate("document.documentElement.dataset.theme") != "dark":
-        failures.append("theme toggle did not switch to dark")
-    page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path=str(OUT / "desktop-dark-hero.png"))
-    page.locator("#research").scroll_into_view_if_needed()
-    page.screenshot(path=str(OUT / "desktop-dark-research.png"))
-
     mobile = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     mpage = mobile.new_page()
     mpage.goto(URL, wait_until="networkidle")
-    mpage.add_style_tag(content=".reveal{opacity:1!important;transform:none!important}")
-    mpage.screenshot(path=str(OUT / "mobile-hero.png"))
+    mpage.screenshot(path=str(OUT / "mobile-top.png"))
+    mpage.screenshot(path=str(OUT / "mobile-full.png"), full_page=True)
     overflow = mpage.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     if overflow:
         failures.append("horizontal overflow on mobile")
+    side = mpage.locator(".sidebar").bounding_box()
+    main = mpage.locator(".content").bounding_box()
+    if not side["y"] + side["height"] <= main["y"]:
+        failures.append("mobile: sidebar does not stack above the content")
 
     failures += [f"console error: {e}" for e in errors]
     browser.close()
 
 print("screenshots in", OUT)
-print("FAIL\n" + "\n".join(failures) if failures else "PASS: filters, bibtex copy, theme, mobile layout, no console errors")
+print("FAIL\n" + "\n".join(failures) if failures else "PASS: two-column layout, fonts, bibtex copy, mobile stacking, no console errors")
 sys.exit(1 if failures else 0)

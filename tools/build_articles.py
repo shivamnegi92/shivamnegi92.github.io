@@ -225,17 +225,21 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#fdfcfa">
 <link rel="alternate" type="application/rss+xml" title="Shivam Negi: Writing" href="{base}writing/feed.xml">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%235b6cf6%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%238b5a3c%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;1,500&amp;display=swap">
+<link rel="stylesheet" href="{base}css/tokens.css">
 <link rel="stylesheet" href="{base}css/articles.css">
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="{base}"><span class="mono" aria-hidden="true">SN</span>Shivam Negi</a>
-  <nav aria-label="Primary"><a href="{base}#research">Research</a><a href="{base}writing/">Writing</a><a href="{base}writing/#reviews">Book reviews</a><a href="{base}#contact">Contact</a></nav>
+  <a class="brand" href="{base}">Shivam Negi</a>
+  <nav aria-label="Primary"><a href="{base}">Home</a><a href="{base}writing/" aria-current="page">Writing</a></nav>
 </div></header>
 """
 

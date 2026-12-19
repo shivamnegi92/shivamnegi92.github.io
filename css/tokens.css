@@ -1,0 +1,16 @@
+/* Design tokens shared by the home page (site.css) and /writing/ (articles.css).
+   Visual reference: https://www.sh-reya.com/ */
+:root {
+  --bg: #fdfcfa;
+  --bg-alt: #f9f7f4;
+  --text: #1a1a1a;
+  --body: #333333;
+  --muted: #666666;
+  --link: #8b5a3c;
+  --link-hover: #74482f;
+  --link-soft: rgba(139, 90, 60, 0.08);
+  --callout: rgba(139, 90, 60, 0.04);
+  --line: #ebe6df;
+  --serif: Lora, Georgia, "Times New Roman", serif;
+  --sans: Inter, -apple-system, system-ui, "Segoe UI", sans-serif;
+}

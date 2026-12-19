@@ -12,8 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 
-REQUIRED_SECTIONS = ("about", "research", "publications", "projects",
-                     "writing", "speaking", "career", "contact")
+REQUIRED_SECTIONS = ("profile", "about", "news", "publications", "projects",
+                     "speaking", "career", "contact")
+
+# Visual reference: https://www.sh-reya.com/ (quiet academic homepage).
+TOKENS_CSS = ROOT / "css/tokens.css"
+DESIGN_TOKENS = ("#fdfcfa", "#8b5a3c", "Lora", "Inter")
+WRITING_INDEX = ROOT / "writing/index.html"
+PUBLICATION_COUNT = 6
 
 # Never on a public page: immigration wording, petition material, internal-only items.
 BANNED_TERMS = ("eb1a", "eb-1a", "eb1", "uscis", "petition", "immigration",
@@ -148,6 +154,71 @@ class ContentPolicyTests(unittest.TestCase):
                      "Staff Data Scientist"):
             self.assertIn(fact, html)
         self.assertNotIn("Senior Manager", html)
+
+
+class AcademicLayoutTests(unittest.TestCase):
+    """The page follows the sh-reya.com pattern: sidebar profile + prose column."""
+
+    def setUp(self):
+        self.html, self.page = parse()
+        self.css = (ROOT / "css/site.css").read_text(encoding="utf-8")
+
+    def test_design_tokens_present(self):
+        tokens = TOKENS_CSS.read_text(encoding="utf-8")
+        for token in DESIGN_TOKENS:
+            self.assertIn(token, tokens, f"design token missing: {token}")
+        self.assertIn("grid-template-columns: 240px", self.css)
+        self.assertLess(self.html.index("css/tokens.css"), self.html.index("css/site.css"))
+
+    def test_sidebar_holds_photo_name_and_email(self):
+        sidebar = re.search(r'<aside class="sidebar".*?</aside>', self.html, re.S)
+        self.assertIsNotNone(sidebar, "no sidebar")
+        for needle in ('src="img/about.jpg"', "<h1", f"mailto:{CONTACT_EMAIL}"):
+            self.assertIn(needle, sidebar.group(0))
+
+    def test_every_publication_bolds_my_name(self):
+        pubs = re.findall(r'<li class="pub">.*?</li>', self.html, re.S)
+        self.assertEqual(len(pubs), PUBLICATION_COUNT)
+        for pub in pubs:
+            self.assertIn("<strong>Shivam Negi</strong>", pub)
+            self.assertIn('class="cite"', pub, "each publication offers BibTeX")
+
+    def test_no_landing_page_leftovers(self):
+        # Component class names from the old landing page, not ordinary words.
+        for leftover in ('class="theme-toggle', "data-filter=", 'class="stat-grid',
+                         'class="leaderboard', 'class="flagship'):
+            self.assertNotIn(leftover, self.html)
+        for selector in (".theme-toggle", ".stat-grid", ".leaderboard", ".reveal"):
+            self.assertNotIn(selector, self.css)
+
+
+class SharedThemeTests(unittest.TestCase):
+    """Home page and /writing/ share one palette, defined once in tokens.css."""
+
+    def setUp(self):
+        self.articles_css = (ROOT / "css/articles.css").read_text(encoding="utf-8")
+        self.writing = WRITING_INDEX.read_text(encoding="utf-8")
+
+    def test_palette_defined_only_in_tokens(self):
+        for sheet in ("site.css", "articles.css"):
+            css = (ROOT / "css" / sheet).read_text(encoding="utf-8").lower()
+            for hex_value in ("#fdfcfa", "#8b5a3c"):
+                self.assertNotIn(hex_value, css, f"{sheet} redefines {hex_value}")
+
+    def test_articles_drop_old_dark_theme(self):
+        for old in ("prefers-color-scheme", "#8b5cf6", "#0b1020", "--grad"):
+            self.assertNotIn(old, self.articles_css)
+
+    def test_writing_pages_load_tokens_and_fonts(self):
+        self.assertIn("css/tokens.css", self.writing)
+        self.assertIn("fonts.googleapis.com", self.writing)
+        self.assertLess(self.writing.index("css/tokens.css"), self.writing.index("css/articles.css"))
+
+    def test_writing_nav_targets_exist_on_home(self):
+        home_ids = parse()[1].ids
+        for anchor in re.findall(r'href="\.\./#([\w-]+)"', self.writing):
+            self.assertIn(anchor, home_ids, f"writing page links to missing #{anchor}")
+        self.assertNotIn('#research"', self.writing)
 
 
 class HygieneTests(unittest.TestCase):
