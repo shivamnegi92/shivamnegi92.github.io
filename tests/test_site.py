@@ -18,7 +18,15 @@ REQUIRED_SECTIONS = ("about", "research", "publications", "projects",
 # Never on a public page: immigration wording, petition material, internal-only items.
 BANNED_TERMS = ("eb1a", "eb-1a", "eb1", "uscis", "petition", "immigration",
                 "green card", "recommendation letter", "evidence ledger",
-                "criterion", "hackathon", "mad award", "claim easy")
+                "criterion", "hackathon", "mad award", "claim easy",
+                # Internal employer detail from the private resume: never public.
+                "squiggly", "ai studio", "mgps", "patent", "gmv",
+                "make-a-difference", "senior member nomination")
+
+# Correspondence rule from /Users/s0n0611/Documents/ChatGPT/EB1A/AGENTS.md
+CONTACT_EMAIL = "shivamnegi92@gmail.com"
+RETIRED_EMAILS = ("negi.sh@northeastern.edu", "negi.sh@husky.neu.edu")
+FREE_RESOURCES = ("field-guide/", "files/practical-ai-engineer-roadmap.pdf")
 
 MAX_LINES = 600
 
@@ -122,6 +130,24 @@ class ContentPolicyTests(unittest.TestCase):
                      "10.1007/978-3-031-98565-2_52", "github.com/shivamnegi92",
                      "linkedin.com/in/shivamnegi", "topmate.io/shivam_negi_data"):
             self.assertIn(fact, html)
+
+    def test_contact_uses_preferred_email_only(self):
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertIn(f"mailto:{CONTACT_EMAIL}", html)
+        for retired in RETIRED_EMAILS:
+            self.assertNotIn(retired, html, f"retired address on page: {retired}")
+
+    def test_free_resources_are_linked(self):
+        _, page = parse()
+        for resource in FREE_RESOURCES:
+            self.assertIn(resource, page.hrefs, f"free resource not linked: {resource}")
+
+    def test_career_matches_resume(self):
+        html = INDEX.read_text(encoding="utf-8")
+        for fact in ("Copart", "Business Intelligence Engineer II", "2018 – 2023",
+                     "Staff Data Scientist"):
+            self.assertIn(fact, html)
+        self.assertNotIn("Senior Manager", html)
 
 
 class HygieneTests(unittest.TestCase):
