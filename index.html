@@ -1,534 +1,338 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shivam Negi | AI Engineer and Principal Data Scientist</title>
-<meta name="description" content="Shivam Negi: AI engineer and Principal Data Scientist. Creator of the TRG reporting standard for real-time voice agents. Research on evaluation, small language models, and applied ML; open datasets, open source, talks, and mentoring.">
-<meta name="author" content="Shivam Negi">
-<link rel="canonical" href="https://shivamnegi92.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Shivam Negi | AI Engineer and Principal Data Scientist">
-<meta property="og:description" content="Building the yardsticks for trustworthy AI: voice-agent evaluation, small language models, open research.">
-<meta property="og:url" content="https://shivamnegi92.github.io/">
-<meta property="og:image" content="https://shivamnegi92.github.io/img/about.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 x2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%235b8cff%27/%3E%3Cstop offset=%271%27 stop-color=%27%238b5cf6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Shivam Negi",
-  "jobTitle": "Principal Data Scientist",
-  "worksFor": {"@type": "Organization", "name": "Walmart Global Tech"},
-  "description": "AI engineer and Principal Data Scientist. Creator of the TRG reporting standard for real-time voice agents.",
-  "url": "https://shivamnegi92.github.io/",
-  "image": "https://shivamnegi92.github.io/img/about.jpg",
-  "email": "mailto:negi.sh@husky.neu.edu",
-  "alumniOf": [
-    {"@type": "CollegeOrUniversity", "name": "Northeastern University"},
-    {"@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology"}
-  ],
-  "knowsAbout": ["Voice agents", "AI evaluation methodology", "Small language models", "Natural language processing", "Machine learning"],
-  "sameAs": [
-    "https://orcid.org/0009-0007-2380-1416",
-    "https://scholar.google.com/citations?user=WmbsqpYAAAAJ",
-    "https://www.semanticscholar.org/author/Shivam-Negi/2486253879",
-    "https://github.com/shivamnegi92",
-    "https://huggingface.co/Shivamnegi92",
-    "https://www.linkedin.com/in/shivamnegi/",
-    "https://shivamnegidata.substack.com/",
-    "https://medium.com/@shivamnegi92",
-    "https://topmate.io/shivam_negi_data"
-  ]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivam Negi · AI Researcher &amp; Principal Data Scientist</title>
+  <meta name="description" content="Shivam Negi builds evaluation standards and small, fast language models for trustworthy AI. Principal Data Scientist, researcher, and mentor based in Bentonville, Arkansas.">
+  <meta name="author" content="Shivam Negi">
+  <meta property="og:title" content="Shivam Negi · AI Researcher &amp; Principal Data Scientist">
+  <meta property="og:description" content="Evaluation standards for real-time voice agents, efficient small language models, and open AI engineering education.">
+  <meta property="og:image" content="https://shivamnegi92.github.io/img/about.jpg">
+  <link rel="canonical" href="https://shivamnegi92.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Shivam Negi: writing" href="writing/feed.xml">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='white' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+  <script src="js/site.js" defer></script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></symbol>
-<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-<symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
-<symbol id="i-googlescholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
-<symbol id="i-huggingface" viewBox="0 0 24 24"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></symbol>
-<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
-<symbol id="i-medium" viewBox="0 0 24 24"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></symbol>
-<symbol id="i-orcid" viewBox="0 0 24 24"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></symbol>
-<symbol id="i-semanticscholar" viewBox="0 0 24 24"><path d="M24 8.609c-.848.536-1.436.83-2.146 1.245-4.152 2.509-8.15 5.295-11.247 8.981l-1.488 1.817-4.568-7.268c1.021.814 3.564 3.098 4.603 3.599l3.356-2.526c2.336-1.644 8.946-5.226 11.49-5.848ZM8.046 15.201c.346.277.692.537.969.744.761-3.668.121-7.613-1.886-11.039 3.374-.052 6.731-.087 10.105-.139a14.794 14.794 0 0 1 1.298 5.295c.294-.156.588-.294.883-.433-.104-1.868-.641-3.91-1.662-6.263-4.602-.018-9.188-.018-13.79-.018 2.993 3.547 4.36 7.839 4.083 11.853Zm-.623-.484c.087.086.191.155.277.225-.138-3.409-1.419-6.887-3.824-9.881H1.73c3.098 2.855 4.984 6.299 5.693 9.656Zm-.744-.658c.104.087.208.173.329.277-.9-2.526-2.492-5.018-4.741-7.198H0c2.89 2.076 5.122 4.481 6.679 6.921Z"/></symbol>
-<symbol id="i-substack" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3 6 9 7 9-7"/></symbol>
-<symbol id="i-calendar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></symbol>
-<symbol id="i-pdf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2h9l5 5v15H6z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 4h18v16H3z"/><path d="m10 8 6 4-6 4z"/></symbol>
-<symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 7h6v6H7c0 2 1 3 3 3v2c-4 0-6-2-6-6zM14 7h6v6h-3c0 2 1 3 3 3v2c-4 0-6-2-6-6z"/></symbol>
-<symbol id="i-cv" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2h12v20H6z"/><circle cx="12" cy="8" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8.5 14h7M8.5 18h7"/></symbol>
-<symbol id="i-zenodo" viewBox="0 0 24 24"><path d="M23.82698 11.163a2.2419 2.2419 0 00-.46698-.68697 2.1499 2.1499 0 00-1.52393-.62697 2.10991 2.10991 0 00-1.20695.36499 2.2469 2.2469 0 00-.49498.45398c-.06.075-.125.17499-.163.23599a2.68689 2.68689 0 00-.20498.46398c.006-.27.046-.67197.20499-.89797V8.52212a.42698.42698 0 00-.137-.32199.44298.44298 0 00-.31698-.132.43998.43998 0 00-.32299.132.43998.43998 0 00-.13.32199v1.73292a2.3699 2.3699 0 00-.59197-.29898 2.1239 2.1239 0 00-1.49994.06 2.1599 2.1599 0 00-1.15295 1.14695l-.024.06a2.2419 2.2419 0 00-.48997-.74697 2.1529 2.1529 0 00-1.52394-.62698 2.10991 2.10991 0 00-.84296.167 2.2299 2.2299 0 00-.68697.45998 2.10591 2.10591 0 00-.46598.68697l-.023.056-.023-.056a2.1549 2.1549 0 00-1.98992-1.31395c-.30098 0-.58197.056-.84196.167a2.2299 2.2299 0 00-.68597.45998c-.2.19599-.35499.42398-.46698.68697l-.02.053-.022-.053a2.2429 2.2429 0 00-.46698-.68698 2.1479 2.1479 0 00-1.52293-.62697 2.10991 2.10991 0 00-.84197.167 2.2289 2.2289 0 00-.64197.41798v-.072a.46298.46298 0 00-.46198-.46298H.53398a.46298.46298 0 000 .92596h2.54889L.091 14.84985a.46198.46198 0 00-.091.27499v.30198c0 .256.207.46298.46298.46298h3.44985a.46198.46198 0 00.46198-.42998 2.1689 2.1689 0 001.34695.47198c.44598 0 .84396-.12 1.19494-.35998.283-.192.50698-.43098.66998-.71997v.62597c0 .127.043.235.13.32199a.43598.43598 0 00.32398.132c.12 0 .22399-.044.31598-.132a.42698.42698 0 00.138-.32199V13.8579h-.002l.002-.003H7.36069a.43998.43998 0 00-.41799.28699l-.074.152a1.23395 1.23395 0 01-.45997.53197 1.23395 1.23395 0 01-.68697.197c-.168 0-.32999-.031-.48498-.095a1.17495 1.17495 0 01-.39999-.27 1.38194 1.38194 0 01-.26998-.39998 1.16495 1.16495 0 01-.1-.47698v-.40598h4.02783v-1.37494a1.23695 1.23695 0 01.36498-.87796 1.23995 1.23995 0 01.88996-.36499c.167 0 .32899.032.48398.095.155.065.289.154.39999.27.112.11499.19999.24898.26898.39997.067.151.102.311.102.47798v3.47686c0 .12799.043.23599.13.32298a.43798.43798 0 00.32398.132c.12 0 .224-.044.31599-.132a.43098.43098 0 00.137-.32299v-.62297a2.1439 2.1439 0 001.86791 1.07795c.29399 0 .57398-.056.83697-.168.26199-.11099.49298-.26398.69297-.45997a2.11191 2.11191 0 00.48398-.73297l.018.047c.111.26199.26699.48998.46598.68697.19999.195.42798.34799.68697.45998.25799.11.53997.167.84296.167a2.1469 2.1469 0 001.52294-.62698c.19499-.196.35098-.42498.46698-.68697l.024-.06.024.06c.115.26199.26998.48998.46598.68697a2.1439 2.1439 0 001.52393.62697c.29398 0 .57397-.056.83696-.168a2.2199 2.2199 0 00.69297-.45997 2.11691 2.11691 0 00.63498-1.52194v-1.78192a2.07991 2.07991 0 00-.173-.83696zM1.15995 14.96485l2.4199-3.25886c-.012.096-.02.194-.02.29399v1.77992c0 .296.058.57398.174.83797.05399.123.11799.23899.18998.34698zm5.81775-2.49989H4.4678v-.46498a1.24195 1.24195 0 01.76498-1.14695c.15199-.064.31498-.096.48998-.096.16799 0 .32998.032.48398.095.15599.065.28998.154.39998.26999.112.115.19999.24899.26999.39998.068.151.1.31099.1.47798zm8.05766 1.31594a1.24895 1.24895 0 01-1.25395 1.24295c-.168 0-.32898-.032-.48498-.096a1.16795 1.16795 0 01-.39998-.26999 1.37594 1.37594 0 01-.26899-.39998 1.15895 1.15895 0 01-.1-.47698v-1.78092a1.23995 1.23995 0 011.25495-1.24295c.16599 0 .32798.032.48198.095.15599.065.28998.154.39998.26999.112.115.201.24899.26999.39998.067.152.101.31099.101.47798zm4.02783 0c0 .167-.033.32599-.1.47798a1.37994 1.37994 0 01-.27.39999 1.15995 1.15995 0 01-.39998.26998 1.25995 1.25995 0 01-.48397.094 1.23195 1.23195 0 01-.88997-.36398 1.24195 1.24195 0 01-.36598-.87796v-1.78093c0-.16699.035-.32598.102-.47798a1.39994 1.39994 0 01.26998-.39998 1.15995 1.15995 0 01.39999-.26999 1.26995 1.26995 0 01.48398-.095 1.24995 1.24995 0 01.88996.36499 1.24995 1.24995 0 01.36398.87796zm4.02782 0a1.22395 1.22395 0 01-.36398.87797c-.116.116-.24999.20499-.39998.26998a1.24995 1.24995 0 01-.48998.094 1.26995 1.26995 0 01-.48498-.095 1.16895 1.16895 0 01-.39999-.26998 1.37994 1.37994 0 01-.26998-.39999 1.15695 1.15695 0 01-.1-.47698v-1.78092a1.23995 1.23995 0 011.25494-1.24295c.167 0 .32799.032.48298.095.156.065.29.154.39999.27.112.11499.20099.24898.26998.39997.067.152.1.311.1.47798v1.77993z"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
-<symbol id="i-mic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
-<symbol id="i-chip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-</svg>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="mono" aria-hidden="true">SN</span>Shivam Negi</a>
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="#impact">Impact</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#trg">TRG standard</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#software">Open source</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#talks">Talks &amp; mentoring</a></li>
-        <li><a href="#career">Career</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#about" aria-label="Shivam Negi, home"><span class="mark" aria-hidden="true">SN</span><span>Shivam Negi</span></a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <span aria-hidden="true" class="sun"></span><span aria-hidden="true" class="moon"></span>
+    </button>
+  </nav>
 </header>
 
-<main id="main" tabindex="-1">
-<!-- ================= HERO ================= -->
-<section class="hero" id="top" aria-labelledby="name">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <p class="pill-status"><i aria-hidden="true"></i>Open to research collaborations, peer review, and talks</p>
-      <h1 id="name">Shivam <span class="grad-text">Negi</span></h1>
-      <p class="roles">AI Engineer &middot; Principal Data Scientist &middot; Researcher &middot; Mentor</p>
-      <p class="lede">I build the <strong>yardsticks for trustworthy AI</strong>. I created <strong>TRG</strong>, a reporting standard for real-time voice agents, and applied it to systems from OpenAI, Google, xAI, and NVIDIA.
-        I also make <strong>small language models</strong> fast enough for production.
-        I'm a Principal Data Scientist at Walmart Global Tech, previously at Amazon, and I've published in Springer, journals, and on arXiv, with open datasets that have DOIs.</p>
-      <div class="cta">
-        <a class="btn primary" href="#research"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg>Explore my research</a>
-        <a class="btn glass" href="https://topmate.io/shivam_negi_data"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book mentoring</a>
-        <a class="btn glass" href="mailto:negi.sh@husky.neu.edu"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+<main id="main">
+  <!-- ============ HERO / ABOUT ============ -->
+  <section id="about" class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="eyebrow">AI researcher · Principal Data Scientist · Mentor</p>
+      <h1 id="hero-title">I build the <em>yardsticks</em> for trustworthy AI.</h1>
+      <p class="lede">I'm Shivam Negi. I created <strong>TRG</strong>, a reporting standard for real-time voice agents,
+        and I make small language models fast and accurate enough for production. By day I'm a Principal Data Scientist
+        at Walmart Global Tech working on applied NLP, small language models and agentic AI. Before that, I built
+        supply-chain ML at Amazon.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#research">See my research</a>
+        <a class="btn" href="https://topmate.io/shivam_negi_data">Book a mentoring call</a>
       </div>
-    </div>
-
-    <div class="profile-card">
-      <div class="portrait"><img src="img/about.jpg" alt="Portrait of Shivam Negi" width="168" height="168"></div>
-      <h2>Shivam Negi</h2>
-      <p class="where">Principal Data Scientist &middot; Bentonville, AR, USA</p>
-      <ul class="mini-stats">
-        <li><b>10+</b><span>years in AI &amp; data</span></li>
-        <li><b>128</b><span>source corpus</span></li>
-        <li><b>102</b><span>mentees</span></li>
-      </ul>
-      <ul class="icon-row">
-        <li><a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ" title="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg><span class="sr">Google Scholar</span></a></li>
-        <li><a href="https://orcid.org/0009-0007-2380-1416" title="ORCID"><svg class="ic" aria-hidden="true"><use href="#i-orcid"/></svg><span class="sr">ORCID</span></a></li>
-        <li><a href="https://www.semanticscholar.org/author/Shivam-Negi/2486253879" title="Semantic Scholar"><svg class="ic" aria-hidden="true"><use href="#i-semanticscholar"/></svg><span class="sr">Semantic Scholar</span></a></li>
-        <li><a href="https://arxiv.org/search/?query=Shivam+Negi&amp;searchtype=author" title="arXiv"><svg class="ic" aria-hidden="true"><use href="#i-arxiv"/></svg><span class="sr">arXiv</span></a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.22924302" title="Zenodo dataset"><svg class="ic" aria-hidden="true"><use href="#i-zenodo"/></svg><span class="sr">Zenodo</span></a></li>
-        <li><a href="https://github.com/shivamnegi92" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span class="sr">GitHub</span></a></li>
-        <li><a href="https://huggingface.co/Shivamnegi92" title="Hugging Face"><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg><span class="sr">Hugging Face</span></a></li>
-        <li><a href="https://www.linkedin.com/in/shivamnegi/" title="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="sr">LinkedIn</span></a></li>
-        <li><a href="https://shivamnegidata.substack.com/" title="Substack"><svg class="ic" aria-hidden="true"><use href="#i-substack"/></svg><span class="sr">Substack</span></a></li>
-        <li><a href="https://medium.com/@shivamnegi92" title="Medium"><svg class="ic" aria-hidden="true"><use href="#i-medium"/></svg><span class="sr">Medium</span></a></li>
-        <li><a href="https://x.com/curiositywander" title="X"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span class="sr">X</span></a></li>
-        <li><a href="mailto:negi.sh@husky.neu.edu" title="Email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="sr">Email</span></a></li>
+      <ul class="profile-links" aria-label="Profiles">
+        <li><a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/shivamnegi92">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/shivamnegi/">LinkedIn</a></li>
+        <li><a href="https://orcid.org/0009-0007-2380-1416">ORCID</a></li>
+        <li><a href="https://huggingface.co/Shivamnegi92">Hugging Face</a></li>
+        <li><a href="https://shivamnegidata.substack.com/">Substack</a></li>
       </ul>
     </div>
-  </div>
-</section>
+    <figure class="hero-portrait">
+      <img src="img/about.jpg" width="640" height="640" alt="Portrait of Shivam Negi">
+      <figcaption>
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to research collaborations, peer review and invited talks
+        <span class="where">Bentonville, Arkansas · USA</span>
+      </figcaption>
+    </figure>
+  </section>
 
-<!-- Trust strip -->
-<div class="trust" aria-label="Where my work is published and indexed">
-  <div class="wrap">
-    <p>Published &amp; indexed on</p>
-    <ul>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Springer</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-zenodo"/></svg>Zenodo</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-semanticscholar"/></svg>Semantic Scholar</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg>Hugging Face</li>
-    </ul>
-  </div>
-</div>
+  <section class="wrap stats" aria-label="At a glance">
+    <dl class="stat-grid">
+      <div><dt>Years in data &amp; AI</dt><dd>10+</dd></div>
+      <div><dt>Sources in my open voice-agent corpus</dt><dd>140</dd></div>
+      <div><dt>Frontier voice systems compared under TRG</dt><dd>4</dd></div>
+      <div><dt>Open, tested AI systems for learners</dt><dd>30</dd></div>
+      <div><dt>Mentoring sessions since 2023</dt><dd>102</dd></div>
+      <div><dt>Average mentee rating (19 ratings)</dt><dd>4.8<small>/5</small></dd></div>
+    </dl>
+    <p class="fineprint">Every number on this page links to a public paper, dataset, repository or profile further down.</p>
+  </section>
 
-<!-- ================= IMPACT ================= -->
-<section class="block alt" id="impact" aria-labelledby="impact-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Impact at a glance</span>
-    <h2 class="h2" id="impact-h">A public record anyone can check</h2>
-    <p class="intro">Every figure below links to a public paper, dataset, repository, or profile on this page.</p>
-    <ul class="impact">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b data-count="10" data-suffix="+">10+</b><span>years building data and AI systems, from analytics to applied AI</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-zenodo"/></svg><b data-count="128">128</b><span>verified sources in my open voice-agent corpus (DOI)</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><b data-count="4">4</b><span>frontier voice systems compared under my TRG standard</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><b data-count="30">30</b><span>open-source, tested AI systems for learners</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><b data-count="102">102</b><span>mentoring sessions since 2023</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b data-count="4.8" data-suffix="/5">4.8/5</b><span>average mentee rating (19 ratings)</span></li>
-    </ul>
-  </div>
-</section>
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="band" aria-labelledby="research-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">01 · Research</p>
+        <h2 id="research-title">Four lines of work</h2>
+        <p>Each line states the problem, what I contributed and the public output behind it.</p>
+      </header>
+      <div class="cards four">
+        <article class="card">
+          <h3>Evaluating real-time voice agents</h3>
+          <p>Voice-agent papers report metrics that can't be compared. I tied component quality (speech recognition, latency, turn-taking) to grounded task outcomes and proposed TRG, a minimum reporting standard.</p>
+          <p class="links"><a href="https://arxiv.org/abs/2609.30798">arXiv paper</a> <a href="https://doi.org/10.5281/zenodo.22924302">Dataset DOI</a> <a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval">Live demo</a></p>
+        </article>
+        <article class="card">
+          <h3>Efficient small language models</h3>
+          <p>Pruning, distillation and single-pass discriminative prediction that make small models competitive. TinyMorph curates training data from the model's own training run, with no external teacher.</p>
+          <p class="links"><a href="https://github.com/shivamnegi92/tinymorph">TinyMorph</a> <a href="https://github.com/shivamnegi92/Build-a-Large-Language-Model-from-Scratch">LLM from scratch</a></p>
+        </article>
+        <article class="card">
+          <h3>Agent memory that survives corrections</h3>
+          <p>LangState measures what multilingual agent memory keeps after a user corrects a fact: whether the correction is treated as current and whether unrelated facts are preserved.</p>
+          <p class="links"><a href="https://github.com/shivamnegi92/langstate-data">Evaluation data</a></p>
+        </article>
+        <article class="card">
+          <h3>ML for health and public good</h3>
+          <p>Vision transformers for early detection of oral cancer (Springer), voice-biometric authentication designed for accessibility, and forecasting to ease overcrowding at a public animal shelter.</p>
+          <p class="links"><a href="https://doi.org/10.1007/978-3-031-98565-2_52">Oral cancer</a> <a href="https://scholar.smu.edu/datasciencereview/vol9/iss1/3/">Voice biometrics</a> <a href="https://scholar.smu.edu/datasciencereview/vol8/iss3/2/">Animal shelter</a></p>
+        </article>
+      </div>
 
-<!-- ================= RESEARCH PILLARS ================= -->
-<section class="block" id="research" aria-labelledby="research-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Research contributions</span>
-    <h2 class="h2" id="research-h">Four lines of original work</h2>
-    <p class="intro">Each line names the problem, what I contributed, and the public outputs that back it up.</p>
-    <ul class="pillars">
-      <li class="pillar">
-        <span class="num"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
-        <h3>Evaluating real-time voice agents</h3>
-        <p>Voice-agent papers report incompatible metrics. I connected component quality (speech recognition, latency, turn-taking) to grounded task outcomes and proposed <strong>TRG</strong>, a minimum reporting standard with a compliance checker and leaderboard.</p>
-        <ul class="out"><li><a href="https://arxiv.org/abs/2609.30798">arXiv paper</a></li><li><a href="https://doi.org/10.5281/zenodo.22924302">Dataset DOI</a></li><li><a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval">Live demo</a></li></ul>
-      </li>
-      <li class="pillar">
-        <span class="num"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span>
-        <h3>Efficient small language models</h3>
-        <p>Pruning, distillation, and discriminative single-pass prediction that make small models competitive. <strong>TinyMorph</strong> curates training data from the model's own training run, with no external teacher.</p>
-        <ul class="out"><li><a href="https://github.com/shivamnegi92/tinymorph">TinyMorph</a></li><li><a href="https://github.com/shivamnegi92/Build-a-Large-Language-Model-from-Scratch">LLM from scratch</a></li></ul>
-      </li>
-      <li class="pillar">
-        <span class="num"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
-        <h3>ML for health, accessibility, and public good</h3>
-        <p>Vision transformers for early oral-cancer detection (Springer), voice-biometric authentication designed for users with disabilities, and forecasting to reduce overcrowding at a public animal shelter.</p>
-        <ul class="out"><li><a href="#pub-oral">Oral cancer</a></li><li><a href="#pub-voiceprint">Voice biometrics</a></li><li><a href="#pub-shelter">Animal shelter</a></li></ul>
-      </li>
-      <li class="pillar">
-        <span class="num"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span>
-        <h3>Open, honest AI engineering education</h3>
-        <p><strong>Practical AI Systems</strong>: 30 standalone systems with tests, evaluations, documented failure modes, and in-browser apps, plus a contributor process that checks every rule automatically.</p>
-        <ul class="out"><li><a href="https://github.com/shivamnegi92/practical-ai-systems">Repository</a></li><li><a href="https://shivamnegi92.github.io/practical-ai-systems/">Live gallery</a></li></ul>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= FLAGSHIP: TRG ================= -->
-<section class="block dark" id="trg" aria-labelledby="trg-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Flagship contribution</span>
-    <h2 class="h2" id="trg-h">TRG: a reporting standard for <span class="grad-text">real-time voice agents</span></h2>
-    <p class="intro">Voice agents tend to report whichever metric flatters them. TRG asks every system to report on all the axes that matter, so results can be compared. I built the standard, a verified 128-source corpus, a validator, and a baseline leaderboard.</p>
-
-    <div class="flag">
-      <div class="panel">
-        <h3>The TRG axes</h3>
-        <p class="sub">From the TRG v2 specification</p>
-        <div class="trg">
-          <div><b>T</b><strong>Timing appropriateness</strong><span>Latency with clock anchors and statistics, plus when it is appropriate to speak.</span></div>
-          <div><b>R</b><strong>Recovery</strong><span>Restoring conversation and task state after a disruption, measured separately.</span></div>
-          <div><b>G</b><strong>Grounded outcome</strong><span>Externally verified, authorized outcomes, including justified no-action.</span></div>
-          <div><b>M</b><strong>Multiparty</strong><span>Conditional axis: appropriate speech and silence with several participants.</span></div>
+      <article class="flagship" aria-labelledby="trg-title">
+        <div class="flagship-intro">
+          <p class="eyebrow">Flagship</p>
+          <h3 id="trg-title">TRG: a reporting standard for real-time voice agents</h3>
+          <p>Voice agents tend to report whichever metric flatters them. TRG asks every system to report on all the axes that matter, so results can be compared. I built the standard, a verified 140-source corpus, a validator and a baseline leaderboard.</p>
+          <ul class="axes">
+            <li><b>T</b><span><strong>Timing</strong>: latency anchored to the clock, plus whether it was the right moment to speak.</span></li>
+            <li><b>R</b><span><strong>Recovery</strong>: restoring conversation and task state after a disruption.</span></li>
+            <li><b>G</b><span><strong>Grounded outcome</strong>: externally verified, authorised outcomes, including justified no-action.</span></li>
+            <li><b>M</b><span><strong>Multiparty</strong> (conditional): appropriate speech and silence with several people present.</span></li>
+          </ul>
         </div>
-      </div>
-
-      <div class="panel">
-        <h3>Corpus: what the field measures</h3>
-        <p class="sub">128 verified sources by category (v1.1.1)</p>
-        <ul class="bars">
-          <li>Conversational benchmarks<span class="track"><span class="fill" data-w="100"></span></span><b>70</b></li>
-          <li>Agentic evaluation<span class="track"><span class="fill" data-w="27"></span></span><b>19</b></li>
-          <li>Turn-taking / VAP<span class="track"><span class="fill" data-w="19"></span></span><b>13</b></li>
-          <li>End-to-end speech-to-speech<span class="track"><span class="fill" data-w="14"></span></span><b>10</b></li>
-          <li>Cascaded / hybrid<span class="track"><span class="fill" data-w="9"></span></span><b>6</b></li>
-          <li>Streaming synthesis &amp; codecs<span class="track"><span class="fill" data-w="9"></span></span><b>6</b></li>
-        </ul>
-      </div>
-
-      <div class="panel">
-        <h3>A fast-moving field</h3>
-        <p class="sub">Corpus sources by publication year</p>
-        <ul class="years" aria-label="Sources by year: 2022, 2; 2023, 1; 2024, 8; 2025, 24; 2026, 93">
-          <li><b>2</b><span class="col" data-h="3"></span>2022</li>
-          <li><b>1</b><span class="col" data-h="2"></span>2023</li>
-          <li><b>8</b><span class="col" data-h="9"></span>2024</li>
-          <li><b>24</b><span class="col" data-h="26"></span>2025</li>
-          <li><b>93</b><span class="col" data-h="100"></span>2026</li>
-        </ul>
-      </div>
-
-      <div class="panel">
-        <h3>TRG baseline leaderboard</h3>
-        <p class="sub">Grounded-outcome (G) score, as reported in each system's source benchmark</p>
-        <ul class="lb">
-          <li class="self">Nemotron VoiceChat*<span class="track"><span class="fill" data-w="82.5"></span></span><b>82.5%</b></li>
-          <li>xAI Grok Voice<span class="track"><span class="fill" data-w="38"></span></span><b>38%</b></li>
-          <li>OpenAI Realtime 1.5<span class="track"><span class="fill" data-w="35"></span></span><b>35%</b></li>
-          <li>Gemini Live 2.5<span class="track"><span class="fill" data-w="26"></span></span><b>26%</b></li>
-        </ul>
-        <p class="note">*Self-reported by the vendor; the others are third-party benchmarks. All four pass TRG compliance. The scores come from different benchmarks, so they show what each source reports rather than a head-to-head result. That gap is exactly what TRG is designed to close.</p>
-      </div>
+        <figure class="leaderboard">
+          <figcaption><strong>Grounded-outcome (G) score</strong>: the percentage reported in each system's own source benchmark</figcaption>
+          <table>
+            <thead><tr><th scope="col">System</th><th scope="col">G score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NVIDIA Nemotron VoiceChat*</th><td><span class="bar" style="--v:82.5"></span>82.5%</td></tr>
+              <tr><th scope="row">xAI Grok Voice</th><td><span class="bar" style="--v:38"></span>38%</td></tr>
+              <tr><th scope="row">OpenAI Realtime 1.5</th><td><span class="bar" style="--v:35"></span>35%</td></tr>
+              <tr><th scope="row">Google Gemini Live 2.5</th><td><span class="bar" style="--v:26"></span>26%</td></tr>
+            </tbody>
+          </table>
+          <p class="fineprint">*Reported by the vendor; the other three come from third-party benchmarks. All four pass TRG compliance. Because the scores come from different benchmarks, this is not a head-to-head comparison, and that gap is exactly what TRG is meant to close. <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus/blob/main/corpus/leaderboard.md">Source table</a></p>
+        </figure>
+      </article>
     </div>
-    <div class="flag-cta">
-      <a class="btn primary" href="https://arxiv.org/abs/2609.30798"><svg class="ic" aria-hidden="true"><use href="#i-arxiv"/></svg>Read the paper</a>
-      <a class="btn glass" href="https://doi.org/10.5281/zenodo.22924302"><svg class="ic" aria-hidden="true"><use href="#i-zenodo"/></svg>Dataset DOI</a>
-      <a class="btn glass" href="https://github.com/shivamnegi92/voice-agent-eval-corpus"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
-      <a class="btn glass" href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval"><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg>Try it live</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= PUBLICATIONS ================= -->
-<section class="block alt" id="publications" aria-labelledby="pubs-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Publications</span>
-    <h2 class="h2" id="pubs-h">Papers and datasets</h2>
-    <p class="intro"><mark style="background:#ffe58a;color:#000;padding:0 .2rem">Highlighted</mark> marks me. Author order is as published.
-      Full record on <a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ">Google Scholar</a> and <a href="https://www.semanticscholar.org/author/Shivam-Negi/2486253879">Semantic Scholar</a>.</p>
-    <div class="filters" role="group" aria-label="Filter publications">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
-      <button type="button" data-filter="dataset" aria-pressed="false">Datasets</button>
-      <button type="button" data-filter="conference" aria-pressed="false">Conference</button>
-      <button type="button" data-filter="journal" aria-pressed="false">Journals</button>
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications" class="wrap" aria-labelledby="pubs-title">
+    <header class="section-head">
+      <p class="eyebrow">02 · Publications</p>
+      <h2 id="pubs-title">Papers &amp; datasets</h2>
+      <p>My name is highlighted and author order is as published. Full record on <a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ">Google Scholar</a> and <a href="https://www.semanticscholar.org/author/Shivam-Negi/2486253879">Semantic Scholar</a>.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter publications by type">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="preprint">Preprints</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="dataset">Datasets</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="conference">Conference</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="journal">Journals</button>
     </div>
-    <p id="pub-status" class="sr" role="status" aria-live="polite"></p>
-    <ol class="pubs">
-      <li class="pub" id="pub-voice-eval" data-type="preprint">
-        <div class="cover cv-voice" aria-hidden="true"><span class="kind">Preprint</span><svg class="ic"><use href="#i-mic"/></svg><span class="yr">2026</span></div>
-        <div><h3>Evaluating Real-Time Voice Agents: From Component Quality to Grounded Outcomes</h3>
-              <p class="authors"><b>Shivam Negi</b>, Arpit Rawat, Rashi Jain</p>
-              <p class="venue">arXiv:2609.30798, 2026</p>
-              <p class="role">First author. Introduces the TRG reporting standard.</p>
-              <ul class="plinks">
-                <li><a href="https://arxiv.org/abs/2609.30798"><svg class="ic" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a></li>
-                <li><a href="https://arxiv.org/pdf/2609.30798"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>PDF</a></li>
-                <li><a href="https://github.com/shivamnegi92/voice-agent-eval-corpus"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Code</a></li>
-                <li><a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval"><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg>Demo</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@article{negi2026voiceagents,
-  title   = {Evaluating Real-Time Voice Agents: From Component Quality to Grounded Outcomes},
-  author  = {Negi, Shivam and Rawat, Arpit and Jain, Rashi},
-  journal = {arXiv preprint arXiv:2609.30798},
-  year    = {2026}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+    <ol class="pubs" aria-live="polite">
+      <li class="pub" data-type="preprint">
+        <p class="pub-meta"><span class="tag">Preprint</span> 2026 · First author</p>
+        <h3>Evaluating Real-Time Voice Agents: From Component Quality to Grounded Outcomes</h3>
+        <p class="authors"><mark>Shivam Negi</mark>, Arpit Rawat, Rashi Jain · <i>arXiv:2609.30798</i></p>
+        <p class="links"><a href="https://arxiv.org/abs/2609.30798">arXiv</a> <a href="https://arxiv.org/pdf/2609.30798">PDF</a> <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">Code</a> <button type="button" class="cite" data-key="negi2026voiceagents">Copy BibTeX</button></p>
       </li>
-      <li class="pub" id="pub-corpus" data-type="dataset">
-        <div class="cover cv-data" aria-hidden="true"><span class="kind">Dataset</span><svg class="ic"><use href="#i-zenodo"/></svg><span class="yr">2026</span></div>
-        <div><h3>Voice Agent Evaluation Corpus and the TRG Reporting Standard (v1.1.1)</h3>
-              <p class="authors"><b>Shivam Negi</b></p>
-              <p class="venue">Zenodo, doi:10.5281/zenodo.22924302</p>
-              <p class="role">Sole author. A verified, hash-audited metadata corpus of 128 sources with a two-axis taxonomy, a fillable TRG template, and a validator.</p>
-              <ul class="plinks">
-                <li><a href="https://doi.org/10.5281/zenodo.22924302"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>DOI</a></li>
-                <li><a href="https://github.com/shivamnegi92/voice-agent-eval-corpus"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@dataset{negi2026corpus,
-  title     = {Voice Agent Evaluation Corpus and the TRG Reporting Standard},
-  author    = {Negi, Shivam},
-  publisher = {Zenodo},
-  version   = {1.1.1},
-  year      = {2026},
-  doi       = {10.5281/zenodo.22924302}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+      <li class="pub" data-type="dataset">
+        <p class="pub-meta"><span class="tag">Dataset</span> 2026 · Sole author</p>
+        <h3>Voice Agent Evaluation Corpus and the TRG Reporting Standard</h3>
+        <p class="authors"><mark>Shivam Negi</mark> · <i>Zenodo, doi:10.5281/zenodo.22924302</i>. Hash-audited metadata corpus (140 sources in release v1.2.0), two-axis taxonomy, TRG template and validator.</p>
+        <p class="links"><a href="https://doi.org/10.5281/zenodo.22924302">DOI</a> <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus/releases/tag/v1.2.0">v1.2.0 release</a> <button type="button" class="cite" data-key="negi2026corpus">Copy BibTeX</button></p>
       </li>
-      <li class="pub" id="pub-oral" data-type="conference">
-        <div class="cover cv-med" aria-hidden="true"><span class="kind">Springer</span><svg class="ic"><use href="#i-book"/></svg><span class="yr">2025</span></div>
-        <div><h3>Leveraging Vision Transformers for Early Detection of Oral Cancer: A Deep Learning Approach to Medical Imaging</h3>
-              <p class="authors">Manjeet Soni, <b>Shivam Negi</b>, Sunita Varma, Ashish Jain, Ajay Parihar</p>
-              <p class="venue">Intelligent and Fuzzy Systems (INFUS 2025), Lecture Notes in Networks and Systems, vol. 1530, pp. 472&ndash;487. Springer, 2025.</p>
-              <ul class="plinks">
-                <li><a href="https://doi.org/10.1007/978-3-031-98565-2_52"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Springer (DOI)</a></li>
-                <li><a href="https://huggingface.co/Shivamnegi92/cancer-classification-vit"><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg>Model</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@inproceedings{soni2025oralcancer,
-  title     = {Leveraging Vision Transformers for Early Detection of Oral Cancer: A Deep Learning Approach to Medical Imaging},
-  author    = {Soni, Manjeet and Negi, Shivam and Varma, Sunita and Jain, Ashish and Parihar, Ajay},
-  booktitle = {Intelligent and Fuzzy Systems (INFUS 2025)},
-  series    = {Lecture Notes in Networks and Systems},
-  volume    = {1530},
-  pages     = {472--487},
-  publisher = {Springer},
-  year      = {2025},
-  doi       = {10.1007/978-3-031-98565-2_52}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+      <li class="pub" data-type="conference">
+        <p class="pub-meta"><span class="tag">Springer</span> 2025</p>
+        <h3>Leveraging Vision Transformers for Early Detection of Oral Cancer: A Deep Learning Approach to Medical Imaging</h3>
+        <p class="authors">Manjeet Soni, <mark>Shivam Negi</mark>, Sunita Varma, Ashish Jain, Ajay Parihar · <i>INFUS 2025, Lecture Notes in Networks and Systems vol. 1530, pp. 472–487</i></p>
+        <p class="links"><a href="https://doi.org/10.1007/978-3-031-98565-2_52">Springer (DOI)</a> <a href="https://huggingface.co/Shivamnegi92/cancer-classification-vit">Model</a> <button type="button" class="cite" data-key="soni2025oralcancer">Copy BibTeX</button></p>
       </li>
-      <li class="pub" id="pub-voiceprint" data-type="journal">
-        <div class="cover cv-bio" aria-hidden="true"><span class="kind">Journal</span><svg class="ic"><use href="#i-mic"/></svg><span class="yr">2025</span></div>
-        <div><h3>Leveraging GenAI for Biometric Voice Print Authentication</h3>
-              <p class="authors">Erica Brooks, Lijo Jacob, Lani Lewis, Gaurav Mittal, <b>Shivam Negi</b>, Faizan Javed</p>
-              <p class="venue">SMU Data Science Review, vol. 9, no. 1, article 3, 2025.</p>
-              <ul class="plinks">
-                <li><a href="https://scholar.smu.edu/datasciencereview/vol9/iss1/3/"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Article</a></li>
-                <li><a href="https://scholar.smu.edu/cgi/viewcontent.cgi?article=1295&amp;context=datasciencereview"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>PDF</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@article{brooks2025voiceprint,
-  title   = {Leveraging GenAI for Biometric Voice Print Authentication},
-  author  = {Brooks, Erica and Jacob, Lijo and Lewis, Lani and Mittal, Gaurav and Negi, Shivam and Javed, Faizan},
-  journal = {SMU Data Science Review},
-  volume  = {9},
-  number  = {1},
-  pages   = {3},
-  year    = {2025}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+      <li class="pub" data-type="journal">
+        <p class="pub-meta"><span class="tag">Journal</span> 2025</p>
+        <h3>Leveraging GenAI for Biometric Voice Print Authentication</h3>
+        <p class="authors">Erica Brooks, Lijo Jacob, Lani Lewis, Gaurav Mittal, <mark>Shivam Negi</mark>, Faizan Javed · <i>SMU Data Science Review 9(1), article 3</i></p>
+        <p class="links"><a href="https://scholar.smu.edu/datasciencereview/vol9/iss1/3/">Article</a> <a href="https://scholar.smu.edu/cgi/viewcontent.cgi?article=1295&amp;context=datasciencereview">PDF</a> <button type="button" class="cite" data-key="brooks2025voiceprint">Copy BibTeX</button></p>
       </li>
-      <li class="pub" id="pub-shelter" data-type="journal">
-        <div class="cover cv-shelter" aria-hidden="true"><span class="kind">Journal</span><svg class="ic"><use href="#i-chip"/></svg><span class="yr">2024</span></div>
-        <div><h3>Enhancing Animal Shelter Operations with Time Series and Machine Learning</h3>
-              <p class="authors">Sakava L. Kiv, Donald L. Anderson, <b>Shivam Negi</b>, Jacquelyn Cheun</p>
-              <p class="venue">SMU Data Science Review, vol. 8, no. 3, article 2, 2024 (online April 2025).</p>
-              <p class="role">Machine-learning advisor to the capstone team behind this paper.</p>
-              <ul class="plinks">
-                <li><a href="https://scholar.smu.edu/datasciencereview/vol8/iss3/2/"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Article</a></li>
-                <li><a href="https://scholar.smu.edu/cgi/viewcontent.cgi?article=1289&amp;context=datasciencereview"><svg class="ic" aria-hidden="true"><use href="#i-pdf"/></svg>PDF</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@article{kiv2024shelter,
-  title   = {Enhancing Animal Shelter Operations with Time Series and Machine Learning},
-  author  = {Kiv, Sakava L. and Anderson, Donald L. and Negi, Shivam and Cheun, Jacquelyn},
-  journal = {SMU Data Science Review},
-  volume  = {8},
-  number  = {3},
-  pages   = {2},
-  year    = {2024}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+      <li class="pub" data-type="journal">
+        <p class="pub-meta"><span class="tag">Journal</span> 2024 · ML advisor to the capstone team</p>
+        <h3>Enhancing Animal Shelter Operations with Time Series and Machine Learning</h3>
+        <p class="authors">Sakava L. Kiv, Donald L. Anderson, <mark>Shivam Negi</mark>, Jacquelyn Cheun · <i>SMU Data Science Review 8(3), article 2</i></p>
+        <p class="links"><a href="https://scholar.smu.edu/datasciencereview/vol8/iss3/2/">Article</a> <a href="https://scholar.smu.edu/cgi/viewcontent.cgi?article=1289&amp;context=datasciencereview">PDF</a> <button type="button" class="cite" data-key="kiv2024shelter">Copy BibTeX</button></p>
       </li>
-      <li class="pub" id="pub-genbi" data-type="journal">
-        <div class="cover cv-bi" aria-hidden="true"><span class="kind">Journal</span><svg class="ic"><use href="#i-chip"/></svg><span class="yr">2024</span></div>
-        <div><h3>Revolutionizing Decision-Making: The Impact and Future of Generative Business Intelligence</h3>
-              <p class="authors">Saigurudatta Pamulaparthyvenkata, <b>Shivam Negi</b>, Pankaj Zanke, Mulukuntla</p>
-              <p class="venue">International Journal of Artificial Intelligence Research and Development (IJAIRD), vol. 2, no. 1, pp. 91&ndash;102. IAEME, 2024.</p>
-              <ul class="plinks">
-                <li><a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg>Scholar</a></li>
-                <li><details><summary><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary><div class="drawer"><pre>@article{pamulaparthyvenkata2024genbi,
-  title   = {Revolutionizing Decision-Making: The Impact and Future of Generative Business Intelligence},
-  author  = {Pamulaparthyvenkata, Saigurudatta and Negi, Shivam and Zanke, Pankaj and Mulukuntla},
-  journal = {International Journal of Artificial Intelligence Research and Development},
-  volume  = {2},
-  number  = {1},
-  pages   = {91--102},
-  year    = {2024}
-}</pre><button class="copy" type="button">Copy</button></div></details></li>
-              </ul></div>
+      <li class="pub" data-type="journal">
+        <p class="pub-meta"><span class="tag">Journal</span> 2024</p>
+        <h3>Revolutionizing Decision-Making: The Impact and Future of Generative Business Intelligence</h3>
+        <p class="authors">Saigurudatta Pamulaparthyvenkata, <mark>Shivam Negi</mark>, Pankaj Zanke, Mulukuntla · <i>IJAIRD 2(1), pp. 91–102</i></p>
+        <p class="links"><a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ">Scholar</a> <button type="button" class="cite" data-key="pamulaparthyvenkata2024genbi">Copy BibTeX</button></p>
       </li>
     </ol>
-  </div>
-</section>
+    <p class="fineprint">All entries are also in one file: <a href="citations.bib">citations.bib</a>.</p>
+  </section>
 
-<!-- ================= OPEN SOURCE ================= -->
-<section class="block" id="software" aria-labelledby="sw-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Open source &amp; models</span>
-    <h2 class="h2" id="sw-h">Built in the open, tested in CI</h2>
-    <p class="intro">Public, reproducible, and documented, with limitations stated up front.</p>
-    <ul class="sw">
-      <li><div class="top cv-bio"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Practical AI Systems</div><div class="body">
-        <ul class="tags"><li>30 systems</li><li>Python + TypeScript</li><li>Open to contributors</li></ul>
-        <p>Thirty standalone AI systems across three levels: retrieval, extraction, guardrails, agents, and evaluation. Each has tests, a synthetic evaluation, documented limitations, and an in-browser app.</p>
-        <a class="go" href="https://shivamnegi92.github.io/practical-ai-systems/">Try all 30 in the browser &rarr;</a></div></li>
-      <li><div class="top cv-voice"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Voice Agent Eval Corpus + TRG</div><div class="body">
-        <ul class="tags"><li>128 sources</li><li>DOI</li><li>CI-validated</li></ul>
-        <p>Companion software for the voice-agent paper: a hash-audited corpus, the TRG validator, and a baseline leaderboard, archived on Zenodo.</p>
-        <a class="go" href="https://github.com/shivamnegi92/voice-agent-eval-corpus">View repository &rarr;</a></div></li>
-      <li><div class="top cv-med"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg>TinyMorph</div><div class="body">
-        <ul class="tags"><li>Small LMs</li><li>Data curation</li><li>No external APIs</li></ul>
-        <p>Self-improving training data for small language models. It sorts examples into easy, ambiguous, hard, noisy, or memorized using the model's own training run.</p>
-        <a class="go" href="https://github.com/shivamnegi92/tinymorph">View repository &rarr;</a></div></li>
-      <li><div class="top cv-shelter"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Awesome Extraction guides</div><div class="body">
-        <ul class="tags"><li>Entity extraction</li><li>Multimodal</li><li>Links checked in CI</li></ul>
-        <p>Curated, LLM-era guides to tools and models for entity, relation, and structured-data extraction from text and images.</p>
-        <span><a class="go" href="https://github.com/shivamnegi92/awesome-entity-extraction">Text guide &rarr;</a>&nbsp;&nbsp;<a class="go" href="https://github.com/shivamnegi92/awesome-multimodal-extraction">Multimodal guide &rarr;</a></span></div></li>
-      <li><div class="top cv-data"><svg class="ic" aria-hidden="true"><use href="#i-huggingface"/></svg>Models on Hugging Face</div><div class="body">
-        <ul class="tags"><li>ViT</li><li>Fine-tuned LMs</li><li>Spaces</li></ul>
-        <p>A vision-transformer cancer classifier, fine-tuned DistilGPT-2 and DistilRoBERTa language models, a sentiment model, and interactive demos.</p>
-        <a class="go" href="https://huggingface.co/Shivamnegi92">View profile &rarr;</a></div></li>
-      <li><div class="top cv-bi"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GenAI Playlist</div><div class="body">
-        <ul class="tags"><li>From scratch</li><li>PyTorch</li><li>RAG</li></ul>
-        <p>Generative-AI fundamentals built from scratch: a GPT-style model in PyTorch, retrieval-augmented generation, and fine-tuning.</p>
-        <a class="go" href="https://github.com/shivamnegi92/GenAI-Playlist">View repository &rarr;</a></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= WRITING ================= -->
-<section class="block alt" id="writing" aria-labelledby="writing-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Writing</span>
-    <h2 class="h2" id="writing-h">Guides and book reviews, drawn as diagrams</h2>
-    <p class="intro">Field notes from building AI systems: how-to and why-it-works guides with diagrams in every section, plus reviews of the books that shaped the field.</p>
-    <ul class="wguides"><li><a href="writing/system1-system2-llms/"><span class="wk">Reasoning</span><strong>System 1, System 2: how to give your AI a fast path and a slow path</strong><span class="wgo">Read the guide &rarr;</span></a></li><li><a href="writing/voice-agent-latency/"><span class="wk">Voice AI</span><strong>Why your voice agent feels rude: latency, turn-taking, and barge-in</strong><span class="wgo">Read the guide &rarr;</span></a></li><li><a href="writing/shrink-a-transformer/"><span class="wk">Small LMs</span><strong>How to shrink a transformer 100x without losing accuracy</strong><span class="wgo">Read the guide &rarr;</span></a></li></ul>
-    <h3 class="shelf-h">From the bookshelf</h3>
-    <ul class="shelf"><li><a href="writing/review-ddia/"><img src="img/books/ddia.jpg" alt="Review: Designing Data-Intensive Applications" width="120" height="170" loading="lazy"></a></li><li><a href="writing/review-ai-engineering/"><img src="img/books/ai-engineering.jpg" alt="Review: AI Engineering" width="120" height="170" loading="lazy"></a></li><li><a href="writing/review-llm-from-scratch/"><img src="img/books/llm-from-scratch.jpg" alt="Review: Build a Large Language Model (From Scratch)" width="120" height="170" loading="lazy"></a></li><li><a href="writing/review-dmls/"><img src="img/books/dmls.jpg" alt="Review: Designing Machine Learning Systems" width="120" height="170" loading="lazy"></a></li><li><a href="writing/review-thinking-fast-slow/"><img src="img/books/thinking-fast-slow.jpg" alt="Review: Thinking, Fast and Slow" width="120" height="170" loading="lazy"></a></li><li><a href="writing/review-reliable-ml/"><img src="img/books/reliable-ml.jpg" alt="Review: Reliable Machine Learning" width="120" height="170" loading="lazy"></a></li></ul>
-    <p style="margin-top:1.6rem"><a class="btn solid" href="writing/"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>All guides and book reviews</a></p>
-  </div>
-</section>
-
-<!-- ================= TALKS & MENTORING ================= -->
-<section class="block" id="talks" aria-labelledby="talks-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Talks, media &amp; mentoring</span>
-    <h2 class="h2" id="talks-h">Sharing what I know</h2>
-    <div class="split" style="margin-top:2rem">
-      <ol class="talks">
-        <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><time datetime="2026-10-10">Oct 2026 &middot; Invited talk</time><h3>The State of Agentic AI in 2026</h3><p>Alumni Expert Speaker, IEEE-VIT Student Branch, Vellore Institute of Technology. About 48 live attendees.</p></li>
-        <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><time datetime="2024-05-08">May 2024 &middot; Press</time><h3>&ldquo;A Journey in Data Science and Analytics&rdquo;</h3><p>Career profile published by Northeastern University College of Engineering. <a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">Read the article</a></p></li>
-        <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><time datetime="2024-03-01">Mar 2024 &middot; Invited talk</time><h3>Roadmap to Generative AI</h3><p>Northeastern University Multidisciplinary Graduate Engineering co-op program. It covered transformers, large language models, and RAG systems.</p></li>
-        <li><span class="dot"><svg class="ic" aria-hidden="true"><use href="#i-substack"/></svg></span><time>Ongoing &middot; Writing</time><h3>AI CoreLoop newsletter</h3><p>&ldquo;Less hype, more AI&rdquo; on <a href="https://shivamnegidata.substack.com/">Substack</a>, plus essays on <a href="https://medium.com/@shivamnegi92">Medium</a>.</p></li>
-      </ol>
-
-      <div class="mentor">
-        <h3>Mentoring since 2023</h3>
-        <p>I help students and early-career practitioners with AI product strategy, generative-AI system design and architecture reviews, research co-authorship, and careers in data science.</p>
-        <div class="rating">
-          <div class="ring" style="--p:96" role="img" aria-label="Average rating 4.8 out of 5"><div><b>4.8</b><span>out of 5</span></div></div>
-          <div>
-            <div class="stars" aria-hidden="true"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div>
-            <p style="margin:.3rem 0 0">19 ratings &middot; 14 written testimonials</p>
-          </div>
-        </div>
-        <ul class="mstats">
-          <li><b>102</b><span>sessions</span></li>
-          <li><b>3+</b><span>years</span></li>
-          <li><b>1</b><span>capstone advised to publication</span></li>
-        </ul>
-        <a class="btn primary" href="https://topmate.io/shivam_negi_data"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book a session</a>
-        <p class="small" style="margin:.8rem 0 0;font-size:.78rem">Figures from the public Topmate profile, October 2026.</p>
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="band" aria-labelledby="projects-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">03 · Open source</p>
+        <h2 id="projects-title">Built in the open, tested in CI</h2>
+        <p>Public, reproducible and documented, with limitations stated up front.</p>
+      </header>
+      <div class="cards three">
+        <article class="card project">
+          <p class="kicker">Python · TypeScript · 30 systems</p>
+          <h3><a href="https://github.com/shivamnegi92/practical-ai-systems">Practical AI Systems</a></h3>
+          <p>Thirty standalone AI systems covering retrieval, extraction, guardrails, agents and evaluation. Each has tests, a synthetic evaluation, documented limitations and an in-browser app.</p>
+          <p class="links"><a href="https://shivamnegi92.github.io/practical-ai-systems/">Try all 30 in the browser</a></p>
+        </article>
+        <article class="card project">
+          <p class="kicker">Dataset · DOI · CI-validated</p>
+          <h3><a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">Voice Agent Eval Corpus + TRG</a></h3>
+          <p>Companion software for the voice-agent paper: a hash-audited 140-source corpus, a pip-installable TRG validator and a baseline leaderboard.</p>
+          <p class="links"><a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval">Hugging Face demo</a></p>
+        </article>
+        <article class="card project">
+          <p class="kicker">Small LMs · Data curation</p>
+          <h3><a href="https://github.com/shivamnegi92/tinymorph">TinyMorph</a></h3>
+          <p>Self-improving training data for small language models. It sorts examples into easy, ambiguous, hard, noisy or memorised using the model's own training run. No external APIs.</p>
+        </article>
+        <article class="card project">
+          <p class="kicker">Agent memory · Multilingual</p>
+          <h3><a href="https://github.com/shivamnegi92/langstate-data">LangState evaluation data</a></h3>
+          <p>48 paired-study cases and 48 English–Hindi timeline branches, with captured answers and a stdlib verifier that rechecks every reported score offline.</p>
+        </article>
+        <article class="card project">
+          <p class="kicker">Curated · Links checked in CI</p>
+          <h3><a href="https://github.com/shivamnegi92/awesome-entity-extraction">Awesome Extraction guides</a></h3>
+          <p>Curated, LLM-era guides to tools and models for entity, relation and structured-data extraction from text and images.</p>
+          <p class="links"><a href="https://github.com/shivamnegi92/awesome-multimodal-extraction">Multimodal guide</a></p>
+        </article>
+        <article class="card project">
+          <p class="kicker">Developer tooling</p>
+          <h3><a href="https://github.com/shivamnegi92/yesman">yesman</a></h3>
+          <p>Stops AI coding agents from empty praise and hype. Works with Claude Code, Cursor, Codex, Copilot, Windsurf, Cline and more.</p>
+        </article>
       </div>
+      <p class="more"><a href="https://github.com/shivamnegi92?tab=repositories">All repositories on GitHub →</a> · <a href="https://huggingface.co/Shivamnegi92">Models on Hugging Face →</a></p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= CAREER ================= -->
-<section class="block" id="career" aria-labelledby="career-h">
-  <div class="wrap reveal">
-    <span class="eyebrow">Career</span>
-    <h2 class="h2" id="career-h">10+ years from data to AI</h2>
-    <p class="intro">From data analytics to leading applied AI at two of the world's largest companies.</p>
+  <!-- ============ WRITING ============ -->
+  <section id="writing" class="wrap" aria-labelledby="writing-title">
+    <header class="section-head">
+      <p class="eyebrow">04 · Writing</p>
+      <h2 id="writing-title">Field notes from building AI systems</h2>
+      <p>Practical guides with a diagram in every section, plus reviews of the books that shaped the field. Newsletter: <a href="https://shivamnegidata.substack.com/">AI CoreLoop on Substack</a> ("less hype, more AI"); essays on <a href="https://medium.com/@shivamnegi92">Medium</a>.</p>
+    </header>
+    <ul class="writing-list">
+      <li><span class="kicker">Reasoning</span><a href="writing/system1-system2-llms/">System 1, System 2: how to give your AI a fast path and a slow path</a></li>
+      <li><span class="kicker">Voice AI</span><a href="writing/voice-agent-latency/">Why your voice agent feels rude: latency, turn-taking and barge-in</a></li>
+      <li><span class="kicker">Small LMs</span><a href="writing/training-data-is-the-model/">Why your training data is the real model</a></li>
+      <li><span class="kicker">Evaluation</span><a href="writing/audit-your-llm-judge/">Why your LLM judge is biased, and how to audit it</a></li>
+      <li><span class="kicker">RAG</span><a href="writing/rag-that-says-i-dont-know/">How to build a RAG system that says "I don't know"</a></li>
+      <li><span class="kicker">Agents</span><a href="writing/guardrails-for-agents/">How to put guardrails on an AI agent without killing it</a></li>
+    </ul>
+    <p class="more"><a href="writing/">All guides and book reviews →</a></p>
+  </section>
+
+  <!-- ============ SPEAKING & MENTORING ============ -->
+  <section id="speaking" class="band" aria-labelledby="speaking-title">
+    <div class="wrap split">
+      <div>
+        <header class="section-head">
+          <p class="eyebrow">05 · Speaking &amp; media</p>
+          <h2 id="speaking-title">Sharing what I know</h2>
+        </header>
+        <ol class="timeline">
+          <li><time datetime="2026-10-25">Oct 2026</time><h3>From Models to AI Agents: Building Enterprise AI That Works</h3><p>Invited virtual talk, MSBA &amp; AI Virtual Analytics Symposium, University of Texas at Dallas.</p></li>
+          <li><time datetime="2026-10-14">Oct 2026</time><h3>The State of Agentic AI in 2026</h3><p>Expert talk for the MCA programme, SGSITS Indore. About 70 participants.</p></li>
+          <li><time datetime="2026-10-10">Oct 2026</time><h3>The State of Agentic AI in 2026</h3><p>Alumni Expert Speaker, IEEE-VIT Student Branch, Vellore Institute of Technology. About 48 live attendees.</p></li>
+          <li><time datetime="2024-05-08">May 2024</time><h3>“A Journey in Data Science and Analytics”</h3><p>Career profile published by Northeastern University College of Engineering. <a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">Read the article</a></p></li>
+          <li><time datetime="2024-03-01">Mar 2024</time><h3>Roadmap to Generative AI</h3><p>Northeastern University Multidisciplinary Graduate Engineering programme: transformers, large language models and RAG systems.</p></li>
+        </ol>
+      </div>
+      <aside class="mentor-card" aria-labelledby="mentor-title">
+        <p class="eyebrow">Mentoring since 2023</p>
+        <h3 id="mentor-title">Helping the next wave of AI builders</h3>
+        <p>AI product strategy, generative-AI system design and architecture reviews, research co-authorship, and careers in data science.</p>
+        <dl class="mini-stats">
+          <div><dt>Average rating</dt><dd>4.8/5</dd></div>
+          <div><dt>Sessions</dt><dd>102</dd></div>
+          <div><dt>Written testimonials</dt><dd>14</dd></div>
+          <div><dt>Capstone advised to publication</dt><dd>1</dd></div>
+        </dl>
+        <a class="btn btn-primary" href="https://topmate.io/shivam_negi_data">Book a session</a>
+        <p class="fineprint">Figures from the public Topmate profile (19 ratings).</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CAREER ============ -->
+  <section id="career" class="wrap" aria-labelledby="career-title">
+    <header class="section-head">
+      <p class="eyebrow">06 · Career</p>
+      <h2 id="career-title">10+ years, from data to AI</h2>
+    </header>
     <ol class="career">
-      <li><span class="node" aria-hidden="true">W</span><span class="when">2023 &ndash; now</span><h3>Walmart Global Tech</h3><p><strong>Principal Data Scientist</strong>. Previously Staff Data Scientist and Senior Manager, Data Science. I work on applied NLP, small language models, and agentic AI.</p></li>
-      <li><span class="node" aria-hidden="true">A</span><span class="when">2020 &ndash; 2023</span><h3>Amazon</h3><p><strong>Data Scientist</strong>. Supply-chain ML, analytics for Amazon Prime and Amazon Fresh, and event-driven ML pipelines on AWS.</p></li>
-      <li><span class="node" aria-hidden="true">N</span><span class="when">2017 &ndash; 2018</span><h3>Northeastern University &middot; Boston Children&rsquo;s</h3><p>Research Assistant on a UNDP and Republic of Moldova project and IRS text mining. Data Analyst co-op at Boston Children&rsquo;s Hospital.</p></li>
-      <li><span class="node" aria-hidden="true">C</span><span class="when">2014 &ndash; 2016</span><h3>Cognizant &middot; Omne Agate</h3><p>Programmer Analyst building data warehouses and BI, and Data Analyst Intern doing energy-usage modeling.</p></li>
+      <li><span class="years">2023 – now</span><div><h3>Walmart Global Tech</h3><p><strong>Principal Data Scientist</strong>, previously Staff Data Scientist and Senior Manager, Data Science. Applied NLP, small language models and agentic AI.</p></div></li>
+      <li><span class="years">2020 – 2023</span><div><h3>Amazon</h3><p><strong>Data Scientist</strong>. Supply-chain ML, analytics for Amazon Prime and Amazon Fresh, and event-driven ML pipelines on AWS.</p></div></li>
+      <li><span class="years">2017 – 2018</span><div><h3>Northeastern University · Boston Children's Hospital</h3><p><strong>Research Assistant</strong> on a UNDP and Republic of Moldova project and on IRS text mining. <strong>Data Analyst co-op</strong> at Boston Children's Hospital.</p></div></li>
+      <li><span class="years">2014 – 2016</span><div><h3>Cognizant · Omne Agate</h3><p><strong>Programmer Analyst</strong> building data warehouses and BI. <strong>Data Analyst Intern</strong> modelling energy usage.</p></div></li>
     </ol>
-    <ul class="edu">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><div><strong>M.S., Information Systems</strong><br><span style="color:var(--muted)">Northeastern University, Boston &middot; 2016&ndash;2018</span></div></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><div><strong>B.Tech., Electronics &amp; Communication</strong><br><span style="color:var(--muted)">Vellore Institute of Technology &middot; 2011&ndash;2015</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= FINAL CTA ================= -->
-<section class="final" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <h2 id="contact-h">Let's build trustworthy AI together</h2>
-    <p>I'm open to research collaborations, peer-review and program-committee invitations, invited talks, and mentoring.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:negi.sh@husky.neu.edu"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>negi.sh@husky.neu.edu</a>
-      <a class="btn glass" href="https://www.linkedin.com/in/shivamnegi/"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      <a class="btn glass" href="https://topmate.io/shivam_negi_data"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Book mentoring</a>
+    <div class="edu">
+      <div><h3>M.S., Information Systems</h3><p>Northeastern University, Boston · 2016–2018</p></div>
+      <div><h3>B.Tech., Electronics &amp; Communication</h3><p>Vellore Institute of Technology · 2011–2015</p></div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">07 · Contact</p>
+      <h2 id="contact-title">Let's build trustworthy AI together.</h2>
+      <p>Open to research collaborations, peer-review and programme-committee invitations, invited talks, and mentoring.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:negi.sh@northeastern.edu">negi.sh@northeastern.edu</a>
+        <a class="btn" href="https://www.linkedin.com/in/shivamnegi/">Connect on LinkedIn</a>
+        <a class="btn" href="https://topmate.io/shivam_negi_data">Book mentoring</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="site">
+<footer class="footer">
   <div class="wrap">
-    <p>&copy; <span id="year">2026</span> Shivam Negi. Views are my own and do not represent any employer. Leaderboard figures are as reported in the cited source benchmarks. Brand icons: <a href="https://simpleicons.org">Simple Icons</a> (CC0).</p>
+    <p>© 2026 Shivam Negi. Views are my own and do not represent any employer. Leaderboard figures are as reported in the cited source benchmarks.</p>
+    <p><a href="#about">Back to top ↑</a></p>
   </div>
 </footer>
-<script src="js/site.js"></script>
 </body>
 </html>

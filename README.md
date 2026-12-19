@@ -2,9 +2,19 @@
 
 Personal site of Shivam Negi: https://shivamnegi92.github.io
 
-One static page (`index.html` + `css/site.css`), with no build step and no dependencies. It prints cleanly as a one-file CV.
+One static page (`index.html` + `css/site.css` + `js/site.js`), with no build step and no dependencies.
+Light and dark themes. It prints cleanly as a one-file CV. Every citation on the page comes from
+`citations.bib` (the single source of truth behind the "Copy BibTeX" buttons).
 
 Rule: every claim on the page must be backed by a public link or document. No unverified or confidential figures.
+
+## Home page quality gate
+
+```bash
+python3 -m unittest discover -s tests -v                 # structure, a11y basics, links, banned terms, file sizes
+python3 -m http.server 8792 --bind 127.0.0.1 &
+python3 tests/browser_check.py http://127.0.0.1:8792/     # filters, BibTeX copy, theme, mobile, console errors
+```
 
 ## Writing (guides and book reviews)
 

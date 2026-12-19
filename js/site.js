@@ -1,89 +1,80 @@
-// Progressive enhancement only: the page is fully readable without JS.
-(function () {
+// Progressive enhancements only: the page is complete without this file.
+(() => {
   "use strict";
-  document.documentElement.classList.remove("no-js");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-  // Header background after scrolling past the hero top.
-  var header = document.querySelector("header.site");
-  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 40); }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  // Animated numbers, bars, and columns when they enter the viewport.
-  function countUp(el) {
-    var target = parseFloat(el.dataset.count), dec = (el.dataset.count.split(".")[1] || "").length;
-    var suffix = el.dataset.suffix || "";
-    if (reduce) { el.textContent = target.toFixed(dec) + suffix; return; }
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * e).toFixed(dec) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  function activate(el) {
-    el.classList.add("in");
-    el.querySelectorAll("[data-count]").forEach(countUp);
-    el.querySelectorAll("[data-w]").forEach(function (f) { f.style.width = f.dataset.w + "%"; });
-    el.querySelectorAll("[data-h]").forEach(function (f) { f.style.height = f.dataset.h + "%"; });
-  }
-  var targets = document.querySelectorAll(".reveal");
-  if (reduce) { targets.forEach(activate); }
-  else if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { activate(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    targets.forEach(function (t) { io.observe(t); });
-  } else { targets.forEach(activate); }
-
-  // Publication filters.
-  var buttons = document.querySelectorAll(".filters button");
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      var f = b.dataset.filter;
-      document.querySelectorAll(".pub").forEach(function (p) { p.hidden = f !== "all" && p.dataset.type !== f; });
-      document.getElementById("pub-status").textContent = "Showing: " + b.textContent;
-    });
+  // ---- Theme toggle (initial theme is set inline in <head> to avoid a flash) ----
+  const toggle = document.querySelector(".theme-toggle");
+  const syncToggle = () => toggle?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  toggle?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+    syncToggle();
   });
+  syncToggle();
 
-  // BibTeX copy.
-  document.querySelectorAll(".copy").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      navigator.clipboard.writeText(btn.previousElementSibling.textContent).then(function () {
-        btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500);
-      });
-    });
-  });
+  // ---- Toast feedback for clipboard actions ----
+  const toast = Object.assign(document.createElement("div"), { className: "toast", role: "status" });
+  document.body.append(toast);
+  const say = (message) => {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(say.timer);
+    say.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+  };
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  // ---- Publication filters ----
+  const chips = $$(".chip[data-filter]");
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    const filter = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    $$(".pub").forEach((pub) => { pub.hidden = filter !== "all" && pub.dataset.type !== filter; });
+  }));
 
-  // Hero network animation (decorative).
-  var canvas = document.getElementById("net");
-  if (!canvas || reduce) return;
-  var ctx = canvas.getContext("2d"), pts = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  function resize() {
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(70, W * H / 16000));
-    pts = Array.from({ length: n }, function () {
-      return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 };
-    });
-  }
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < pts.length; i++) {
-      var a = pts[i]; a.x += a.vx; a.y += a.vy;
-      if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1;
-      for (var j = i + 1; j < pts.length; j++) {
-        var b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) { ctx.strokeStyle = "rgba(140,170,255," + (1 - d / 130) * .35 + ")"; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      ctx.fillStyle = "rgba(160,190,255,.8)"; ctx.beginPath(); ctx.arc(a.x, a.y, 1.6, 0, 6.3); ctx.fill();
+  // ---- Copy BibTeX: citations.bib is the single source of truth ----
+  const BIB_URL = "citations.bib";
+  let bibCache;
+  const loadBib = async () => (bibCache ??= fetch(BIB_URL).then((r) => {
+    if (!r.ok) throw new Error(r.statusText);
+    return r.text();
+  }));
+  const extractEntry = (bib, key) => {
+    const start = bib.search(new RegExp(`@\\w+\\{${key},`));
+    if (start < 0) return null;
+    const next = bib.indexOf("\n@", start + 1);
+    return bib.slice(start, next < 0 ? undefined : next).trim();
+  };
+  $$(".cite").forEach((button) => button.addEventListener("click", async () => {
+    try {
+      const entry = extractEntry(await loadBib(), button.dataset.key);
+      if (!entry) throw new Error("entry not found");
+      await navigator.clipboard.writeText(entry);
+      say("BibTeX copied");
+    } catch {
+      window.location.href = BIB_URL; // file:// or clipboard blocked: show the file instead
     }
-    requestAnimationFrame(frame);
+  }));
+
+  // ---- Scroll spy for the nav ----
+  const navLinks = new Map($$(".nav-links a[href^='#']").map((a) => [a.getAttribute("href").slice(1), a]));
+  const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    const link = navLinks.get(entry.target.id);
+    if (link && entry.isIntersecting) {
+      navLinks.forEach((a) => a.removeAttribute("aria-current"));
+      link.setAttribute("aria-current", "true");
+    }
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+  // ---- Gentle reveal on scroll (skipped when the user prefers reduced motion) ----
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("in"); reveal.unobserve(entry.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".card, .pub, .timeline li, .career li, .flagship, .writing-list li").forEach((el) => {
+      el.classList.add("reveal");
+      reveal.observe(el);
+    });
   }
-  window.addEventListener("resize", resize); resize(); frame();
 })();
