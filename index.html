@@ -53,6 +53,8 @@
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="#collaborations">Collaborations</a></li>
+        <li><a href="#speaking">Speaking</a></li>
         <li><a href="writing/">Writing</a></li>
       </ul>
       <ul class="icon-links">
@@ -122,9 +124,42 @@
         just starting, my free <a href="field-guide/">field guide</a> is a good first step.</p>
     </section>
 
+    <section id="highlights" aria-label="Highlights">
+      <p class="eyebrow">Reviewing and publishing with</p>
+      <ul class="logo-strip">
+        <li><a href="#review"><img class="mark" src="img/logos/ieee.svg" alt="" width="24" height="24"><span class="logo-name">IEEE</span></a></li>
+        <li><a href="#review"><img class="mark" src="img/logos/acm.svg" alt="" width="24" height="24"><span class="logo-name">ACM</span></a></li>
+        <li><a href="#review"><img class="mark" src="img/logos/elsevier.svg" alt="" width="24" height="24"><span class="logo-name">Elsevier</span></a></li>
+        <li><a href="#review"><span class="monogram" aria-hidden="true">TMLR</span><span class="logo-name">TMLR</span></a></li>
+        <li><a href="#review"><span class="monogram" aria-hidden="true">F</span><span class="logo-name">Frontiers</span></a></li>
+        <li><a href="https://doi.org/10.1007/978-3-031-98565-2_52"><span class="monogram" aria-hidden="true">S</span><span class="logo-name">Springer</span></a></li>
+        <li><a href="https://arxiv.org/abs/2609.30798"><img class="mark" src="img/logos/arxiv.svg" alt="" width="24" height="24"><span class="logo-name">arXiv</span></a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.22924302"><img class="mark" src="img/logos/zenodo.svg" alt="" width="24" height="24"><span class="logo-name">Zenodo</span></a></li>
+        <li><a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval"><img class="mark" src="img/logos/huggingface.svg" alt="" width="24" height="24"><span class="logo-name">Hugging Face</span></a></li>
+      </ul>
+      <div class="host-showcase">
+        <p class="eyebrow">Speaking hosts · completed engagements</p>
+        <ul class="host-strip">
+          <li><a href="#speaking"><img class="institution-logo" src="img/logos/ut-dallas.png" alt="" width="160" height="56"><span class="host-name">UT Dallas<br>Virtual Analytics Symposium</span></a></li>
+          <li><a href="#speaking"><img class="institution-logo" src="img/logos/sgsits.png" alt="" width="160" height="56"><span class="host-name">SGSITS Indore<br>Expert lecture</span></a></li>
+          <li><a href="#speaking"><img class="institution-logo" src="img/logos/ieee.svg" alt="" width="160" height="56"><span class="host-name">IEEE-VIT Student Branch<br>Alumni expert session</span></a></li>
+          <li><a href="#speaking"><img class="institution-logo logo-on-dark" src="img/logos/northeastern.svg" alt="" width="160" height="56"><span class="host-name">Northeastern University<br>Generative AI seminar</span></a></li>
+        </ul>
+      </div>
+      <div class="stats">
+        <a class="stat" href="#review"><b>19</b><span>Manuscript reviews</span><small>for 8 journals, Nov–Dec 2026</small></a>
+        <a class="stat" href="#publications"><b>6</b><span>Research outputs</span><small>4 published papers, 1 preprint, 1 dataset</small></a>
+        <a class="stat" href="#speaking"><b>5</b><span>Delivered talks</span><small>2024–2026 · university and student-branch sessions</small></a>
+        <a class="stat" href="#projects"><b>30</b><span>Open AI systems</span><small>tested and runnable in the browser</small></a>
+        <a class="stat" href="https://doi.org/10.5281/zenodo.22924302"><b>140</b><span>Verified sources</span><small>in the open voice-agent corpus</small></a>
+        <a class="stat" href="https://topmate.io/shivam_negi_data"><b>102</b><span>Mentoring sessions</span><small>rated 4.8/5 on Topmate</small></a>
+      </div>
+    </section>
+
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title">Recent news</h2>
       <ul class="news">
+        <li><span class="when">Dec 2026</span> Delivered <i>From Generative AI to AI Agents</i>, a masterclass for VIT Mauritius.</li>
         <li><span class="when">Dec 2026</span> Completed 19 manuscript reviews since November for eight venues, including IEEE TNNLS, IEEE TCSVT and ACM Computing Surveys (<a href="#review">peer review</a>).</li>
         <li><span class="when">Dec 2026</span> Released two free learning resources: the interactive <a href="field-guide/">AI Builder's Field Guide</a> and a printable <a href="files/practical-ai-engineer-roadmap.pdf">Practical AI Engineer Roadmap</a>.</li>
         <li><span class="when">Nov 2026</span> Published <a href="writing/">ten new book reviews</a>, from <i>LLM Engineer's Handbook</i> to <i>Agentic Design Patterns</i>, each with diagrams.</li>
@@ -185,35 +220,104 @@
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Open source</h2>
-      <ul>
-        <li><a href="https://github.com/shivamnegi92/practical-ai-systems">Practical AI Systems</a>: 30 standalone AI systems (retrieval, extraction, guardrails, agents, evaluation), each with tests, a synthetic evaluation and stated limitations. <a href="https://shivamnegi92.github.io/practical-ai-systems/">Try them in the browser</a>.</li>
-        <li><a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">Voice Agent Eval Corpus</a>: the TRG corpus, a pip-installable validator and a baseline leaderboard.</li>
-        <li><a href="https://github.com/shivamnegi92/tinymorph">TinyMorph</a>: sorts training examples into easy, ambiguous, hard, noisy or memorised using the small model's own training run. No external APIs.</li>
-        <li><a href="https://github.com/shivamnegi92/langstate-data">LangState data</a>: 48 paired cases and 48 English–Hindi timeline branches, with an offline verifier for every reported score.</li>
-        <li><a href="https://github.com/shivamnegi92/awesome-entity-extraction">Awesome Entity Extraction</a> and <a href="https://github.com/shivamnegi92/awesome-multimodal-extraction">Awesome Multimodal Extraction</a>: curated guides with links checked in CI.</li>
-        <li><a href="https://github.com/shivamnegi92/yesman">yesman</a>: stops AI coding agents from empty praise and hype.</li>
+      <h2 id="projects-title">Research software and data</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="card-top"><img class="mark" src="img/logos/zenodo.svg" alt="" width="24" height="24"><p class="card-title">Voice Agent Eval Corpus</p></div>
+          <p>The TRG corpus: 140 hash-audited sources, a reporting template, a pip-installable validator and a baseline leaderboard.</p>
+          <p class="meta"><a href="https://doi.org/10.5281/zenodo.22924302">DOI</a> · <a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">GitHub</a> · <a href="https://huggingface.co/spaces/shivamnegi92/trg-voice-agent-eval">live demo</a></p>
+        </li>
+        <li class="card">
+          <div class="card-top"><img class="mark" src="img/logos/github.svg" alt="" width="24" height="24"><p class="card-title">Practical AI Systems</p></div>
+          <p>30 standalone AI systems (retrieval, extraction, guardrails, agents, evaluation), each with tests, a synthetic evaluation and stated limitations.</p>
+          <p class="meta"><a href="https://github.com/shivamnegi92/practical-ai-systems">GitHub</a> · <a href="https://shivamnegi92.github.io/practical-ai-systems/">try them in the browser</a></p>
+        </li>
+        <li class="card">
+          <div class="card-top"><img class="mark" src="img/logos/github.svg" alt="" width="24" height="24"><p class="card-title">TinyMorph</p></div>
+          <p>Sorts training examples into easy, ambiguous, hard, noisy or memorised using the small model's own training run. No external APIs.</p>
+          <p class="meta"><a href="https://github.com/shivamnegi92/tinymorph">GitHub</a></p>
+        </li>
+        <li class="card">
+          <div class="card-top"><img class="mark" src="img/logos/github.svg" alt="" width="24" height="24"><p class="card-title">LangState data</p></div>
+          <p>48 paired cases and 48 English–Hindi timeline branches, with an offline verifier for every reported score.</p>
+          <p class="meta"><a href="https://github.com/shivamnegi92/langstate-data">GitHub</a></p>
+        </li>
+      </ul>
+      <p class="note">Also: <a href="https://github.com/shivamnegi92/awesome-entity-extraction">Awesome Entity Extraction</a> and <a href="https://github.com/shivamnegi92/awesome-multimodal-extraction">Awesome Multimodal Extraction</a> (curated guides with links checked in CI), and <a href="https://github.com/shivamnegi92/yesman">yesman</a>, which stops AI coding agents from empty praise and hype.</p>
+    </section>
+
+    <section id="collaborations" aria-labelledby="collaborations-title">
+      <h2 id="collaborations-title">Academic collaborations</h2>
+      <p>Published work with a capstone team, and earlier university research.</p>
+      <ul class="cards">
+        <li class="card collaboration-card">
+          <div class="institution-brand"><img class="institution-logo" src="img/logos/smu.svg" alt="" width="160" height="56" loading="lazy"></div>
+          <h3 class="card-title">Southern Methodist University</h3>
+          <p class="role-label">Co-author and capstone ML advisor</p>
+          <p>Advised the animal-shelter capstone team and co-authored its 2024 paper. Also co-authored the 2025 voice-authentication paper in <i>SMU Data Science Review</i>.</p>
+          <p class="meta"><a href="https://scholar.smu.edu/datasciencereview/vol8/iss3/2/">Animal-shelter paper</a> · <a href="https://scholar.smu.edu/datasciencereview/vol9/iss1/3/">Voice-authentication paper</a></p>
+        </li>
+        <li class="card collaboration-card">
+          <div class="institution-brand"><img class="institution-logo logo-on-dark" src="img/logos/northeastern.svg" alt="" width="160" height="56" loading="lazy"></div>
+          <h3 class="card-title">Northeastern University</h3>
+          <p class="role-label">Research Assistant, 2017–2018</p>
+          <p>Research on a UNDP and Republic of Moldova project during my M.S. in Information Systems. Returned to speak on generative AI in 2024.</p>
+          <p class="meta"><a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">University profile</a> · <a href="#speaking">Delivered seminar</a></p>
+        </li>
       </ul>
     </section>
 
     <section id="review" aria-labelledby="review-title">
       <h2 id="review-title">Peer review</h2>
-      <p>Between November and December 2026 I completed 19 manuscript reviews for these journals:</p>
-      <ul class="venues">
-        <li>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</li>
-        <li>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>
-        <li>IEEE Transactions on Industrial Informatics (TII)</li>
-        <li>ACM Computing Surveys</li>
-        <li>Transactions on Machine Learning Research (TMLR)</li>
-        <li>IEEE Access</li>
-        <li>Big Data Research (Elsevier)</li>
-        <li>Frontiers in Computer Science</li>
+      <p>Between November and December 2026 I completed 19 manuscript reviews for eight journals:</p>
+      <ul class="cards">
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/ieee.svg" alt="" width="24" height="24"><span class="tally"><span class="count">5</span> reviews</span></div><p class="card-title">IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</p></li>
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/ieee.svg" alt="" width="24" height="24"><span class="tally"><span class="count">5</span> reviews</span></div><p class="card-title">IEEE Access</p></li>
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/elsevier.svg" alt="" width="24" height="24"><span class="tally"><span class="count">3</span> reviews</span></div><p class="card-title">Big Data Research (Elsevier)</p></li>
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/ieee.svg" alt="" width="24" height="24"><span class="tally"><span class="count">2</span> reviews</span></div><p class="card-title">IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</p></li>
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/ieee.svg" alt="" width="24" height="24"><span class="tally"><span class="count">1</span> review</span></div><p class="card-title">IEEE Transactions on Industrial Informatics (TII)</p></li>
+        <li class="card"><div class="card-top"><img class="mark" src="img/logos/acm.svg" alt="" width="24" height="24"><span class="tally"><span class="count">1</span> review</span></div><p class="card-title">ACM Computing Surveys</p></li>
+        <li class="card"><div class="card-top"><span class="monogram" aria-hidden="true">TMLR</span><span class="tally"><span class="count">1</span> review</span></div><p class="card-title">Transactions on Machine Learning Research (TMLR)</p></li>
+        <li class="card"><div class="card-top"><span class="monogram" aria-hidden="true">F</span><span class="tally"><span class="count">1</span> review</span></div><p class="card-title">Frontiers in Computer Science</p></li>
       </ul>
     </section>
 
     <section id="speaking" aria-labelledby="speaking-title">
-      <h2 id="speaking-title">Talks and press</h2>
-      <p><i>Invited talks:</i> University of Texas at Dallas, MSBA &amp; AI Virtual Analytics Symposium (2026); SGSITS Indore, MCA programme (2026); IEEE-VIT Student Branch, Alumni Expert Speaker (2026); Northeastern University, <i>Roadmap to Generative AI</i> (2024).</p>
+      <h2 id="speaking-title">Speaking engagements</h2>
+      <p>Five delivered sessions on generative AI and agents, from 2024 to 2026.</p>
+      <ul class="cards">
+        <li class="card talk-card">
+          <div class="institution-brand"><p class="card-title">VIT Mauritius</p></div>
+          <span class="when">December 2026 · masterclass</span>
+          <h3 class="card-title">From Generative AI to AI Agents</h3>
+          <p class="meta">VIT Mauritius. Delivered December 12, 2026.</p>
+        </li>
+        <li class="card talk-card">
+          <div class="institution-brand"><img class="institution-logo" src="img/logos/ut-dallas.png" alt="" width="160" height="56" loading="lazy"></div>
+          <span class="when">October 2026 · invited virtual talk</span>
+          <h3 class="card-title">From Models to AI Agents: Building Enterprise AI That Works</h3>
+          <p class="meta">University of Texas at Dallas, MSBA &amp; AI Virtual Analytics Symposium.</p>
+        </li>
+        <li class="card talk-card">
+          <div class="institution-brand"><img class="institution-logo" src="img/logos/sgsits.png" alt="" width="160" height="56" loading="lazy"></div>
+          <span class="when">October 2026 · expert lecture</span>
+          <h3 class="card-title">The State of Agentic AI in 2026</h3>
+          <p class="meta">SGSITS Indore, MCA programme. About 70 participants.</p>
+        </li>
+        <li class="card talk-card">
+          <div class="institution-brand"><img class="institution-logo" src="img/logos/ieee.svg" alt="" width="160" height="56" loading="lazy"></div>
+          <span class="when">October 2026 · alumni expert session</span>
+          <h3 class="card-title">The State of Agentic AI in 2026</h3>
+          <p class="meta">IEEE-VIT Student Branch. About 48 live attendees.</p>
+        </li>
+        <li class="card talk-card">
+          <div class="institution-brand"><img class="institution-logo logo-on-dark" src="img/logos/northeastern.svg" alt="" width="160" height="56" loading="lazy"></div>
+          <span class="when">2024 · seminar</span>
+          <h3 class="card-title">Roadmap to Generative AI</h3>
+          <p class="meta">Northeastern University.</p>
+        </li>
+      </ul>
+      <h3>Press</h3>
       <p><i>Press:</i> <a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">A Journey in Data Science and Analytics</a>, Northeastern University College of Engineering (2024).</p>
       <p><i>Membership:</i> Member, IEEE.</p>
     </section>
@@ -246,7 +350,7 @@
   <div class="footer-inner">
     <div>
       <p>© 2026 Shivam Negi</p>
-      <p class="muted">Views are my own and do not represent any employer.</p>
+      <p class="muted">Views are my own and do not represent any employer. Logos are trademarks of their respective owners and only identify where work appears.</p>
     </div>
     <p class="footer-links">
       <a href="https://shivamnegidata.substack.com/">Substack</a>

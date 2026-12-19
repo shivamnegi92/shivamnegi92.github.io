@@ -278,6 +278,101 @@ class ResearcherProfileTests(unittest.TestCase):
         self.assertNotIn("callout-cta", self.html, "newsletter pitch should not precede the bio")
 
 
+class ShowcaseTests(unittest.TestCase):
+    """Logo strip, stat cards and evidence cards (pattern from sibasispadhi.com), kept honest."""
+
+    def setUp(self):
+        self.html, self.page = parse()
+
+    def test_logo_strip_shows_labelled_venues(self):
+        strip = re.search(r'<ul class="logo-strip".*?</ul>', self.html, re.S)
+        self.assertIsNotNone(strip, "no logo strip")
+        items = re.findall(r"<li>.*?</li>", strip.group(0), re.S)
+        self.assertGreaterEqual(len(items), 6)
+        for item in items:
+            self.assertRegex(item, r'<span class="logo-name">[^<]+</span>', "every logo is captioned")
+        for alt in re.findall(r'<img[^>]*alt="([^"]*)"', strip.group(0)):
+            self.assertEqual(alt, "", "captioned logos are decorative: empty alt avoids double reading")
+
+    def test_stats_link_to_their_evidence(self):
+        stats = re.findall(r'<a class="stat" href="([^"]+)">', self.html)
+        self.assertGreaterEqual(len(stats), 5)
+        for href in stats:
+            if href.startswith("#"):
+                self.assertIn(href[1:], self.page.ids, f"stat points at missing {href}")
+            else:
+                self.assertTrue(href.startswith("https://"), href)
+
+    def test_review_counts_add_up(self):
+        review = re.search(r'<section id="review".*?</section>', self.html, re.S).group(0)
+        total = int(re.search(r"completed (\d+) manuscript reviews", review).group(1))
+        counts = [int(n) for n in re.findall(r'<span class="count">(\d+)</span>', review)]
+        self.assertEqual(len(counts), len(REVIEW_VENUES), "one count per venue")
+        self.assertEqual(sum(counts), total, "per-venue counts must sum to the stated total")
+        stat = re.search(r'<a class="stat" href="#review"><b>(\d+)</b>', self.html)
+        self.assertEqual(int(stat.group(1)), total, "stat card disagrees with the review section")
+
+    def test_no_employer_logos_or_award_claims(self):
+        # Walmart and Amazon asked Simple Icons to remove their marks; employers stay text.
+        for employer in ("walmart", "amazon", "copart", "cognizant"):
+            self.assertNotIn(f"img/logos/{employer}", self.html)
+        self.assertIsNone(re.search(r"\bawards?\b", self.html, re.I), "no award claims on page")
+
+    def test_logos_are_credited(self):
+        credit = (ROOT / "img/logos/README.md").read_text(encoding="utf-8")
+        self.assertIn("CC0", credit)
+        self.assertIn("trademarks of their respective owners", self.html)
+
+
+class CollaborationLogoTests(unittest.TestCase):
+    """Real host marks, completed engagements, and accurately labelled academic roles."""
+
+    def setUp(self):
+        self.html, _ = parse()
+
+    def section(self, name):
+        match = re.search(rf'<section id="{name}".*?</section>', self.html, re.S)
+        self.assertIsNotNone(match, f"missing section {name}")
+        return match.group(0)
+
+    def test_speaking_hosts_have_real_local_marks(self):
+        speaking = self.section("speaking")
+        # The IEEE-VIT host is the student branch, identified with the official IEEE mark.
+        for stem in ("ut-dallas", "sgsits", "ieee", "northeastern"):
+            self.assertRegex(speaking, rf'src="img/logos/{stem}\.(?:svg|png|webp)"')
+        self.assertNotIn('class="monogram"', speaking)
+
+    def test_five_completed_talks_including_mauritius(self):
+        speaking = self.section("speaking")
+        cards = re.findall(r'<li class="card talk-card">.*?</li>', speaking, re.S)
+        self.assertEqual(len(cards), 5)
+        self.assertIn("VIT Mauritius", speaking)
+        self.assertIn("From Generative AI to AI Agents", speaking)
+        self.assertIn("Delivered December 12, 2026", speaking)
+        mauritius = next(card for card in cards if "VIT Mauritius" in card)
+        self.assertNotIn("<img", mauritius, "do not substitute another institution's mark")
+        self.assertIn('href="#speaking"><b>5</b>', self.html)
+
+    def test_collaboration_cards_name_the_actual_role(self):
+        collaboration = self.section("collaborations")
+        for fact in ("Southern Methodist University", "Northeastern University",
+                     "Co-author and capstone ML advisor", "Research Assistant, 2017–2018",
+                     "scholar.smu.edu/datasciencereview/vol8/iss3/2/"):
+            self.assertIn(fact, collaboration)
+        for stem in ("smu", "northeastern"):
+            self.assertRegex(collaboration, rf'src="img/logos/{stem}\.(?:svg|png|webp)"')
+        self.assertNotIn("partner institutions", collaboration.lower())
+        self.assertNotIn("advisory board", collaboration.lower())
+
+    def test_host_logos_are_sized_without_distorting_wordmarks(self):
+        css = (ROOT / "css/site.css").read_text(encoding="utf-8")
+        rule = re.search(r'(?m)^\.institution-logo\s*\{([^}]+)\}', css)
+        self.assertIsNotNone(rule)
+        self.assertIn("object-fit: contain", rule.group(1))
+        self.assertIn("max-width: 100%", rule.group(1))
+        self.assertIn('href="#collaborations"', self.html)
+
+
 class HygieneTests(unittest.TestCase):
     def test_files_under_line_limit(self):
         for path in [INDEX, ROOT / "css/site.css", ROOT / "js/site.js"]:

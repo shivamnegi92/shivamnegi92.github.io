@@ -57,9 +57,32 @@ with sync_playwright() as p:
     if not side["y"] + side["height"] <= main["y"]:
         failures.append("mobile: sidebar does not stack above the content")
 
+    # Catch the narrow-tablet gap between desktop navigation and the mobile layout.
+    for width in (320, 390, 481, 600, 768, 860, 1024):
+        page.set_viewport_size({"width": width, "height": 900})
+        if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+            failures.append(f"horizontal overflow at {width}px")
+        for link in page.locator(".nav-links a").all():
+            box = link.bounding_box()
+            if not box or box["x"] < 0 or box["x"] + box["width"] > width:
+                failures.append(f"navigation link outside viewport at {width}px")
+
+    # Real keyboard input is required: programmatic focus need not match :focus-visible.
+    page.goto(URL, wait_until="networkidle")
+    page.keyboard.press("Tab")
+    if not page.locator(".skip-link").evaluate("el => el === document.activeElement"):
+        failures.append("first keyboard stop is not the skip link")
+    page.keyboard.press("Tab")
+    focus = page.evaluate("""() => {
+        const style = getComputedStyle(document.activeElement);
+        return {style: style.outlineStyle, width: parseFloat(style.outlineWidth)};
+    }""")
+    if focus["style"] == "none" or focus["width"] < 2:
+        failures.append("navigation keyboard focus has no visible outline")
+
     failures += [f"console error: {e}" for e in errors]
     browser.close()
 
 print("screenshots in", OUT)
-print("FAIL\n" + "\n".join(failures) if failures else "PASS: two-column layout, fonts, bibtex copy, mobile stacking, no console errors")
+print("FAIL\n" + "\n".join(failures) if failures else "PASS: layout, fonts, BibTeX, 7 viewport widths, keyboard focus, no console errors")
 sys.exit(1 if failures else 0)
