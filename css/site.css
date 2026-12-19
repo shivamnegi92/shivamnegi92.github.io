@@ -97,19 +97,9 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: ce
 }
 .callout p { margin: 0; }
 .callout strong { color: var(--text); }
-.callout-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.button {
-  flex: none;
-  background: var(--link);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-weight: 500;
-  font-size: 14.5px;
-}
-.button:hover { background: var(--link-hover); text-decoration: none; }
 
 /* Publications: title / authors / venue / links, one per line */
+.content h3 { font: 600 17px/1.4 var(--serif); color: var(--text); margin: 22px 0 4px; }
 .content .pubs { list-style: none; padding-left: 0; }
 .content .pub { margin-bottom: 16px; }
 .pub > span, .pub-title { display: block; }
@@ -162,7 +152,6 @@ span.pub-title { color: var(--text); }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; padding: 0 16px; }
   .portrait { width: 140px; height: 140px; }
   .content { font-size: 15px; }
-  .callout-cta { flex-direction: column; align-items: flex-start; }
   .career li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .footer-inner { flex-direction: column; text-align: center; }
 }

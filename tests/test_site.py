@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests -v
 """
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from html.parser import HTMLParser
@@ -13,7 +14,17 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 
 REQUIRED_SECTIONS = ("profile", "about", "news", "publications", "projects",
-                     "speaking", "career", "contact")
+                     "review", "speaking", "career", "contact")
+
+# Completed manuscript reviews, from the private tracker's closed records (venue names only).
+REVIEW_VENUES = ("IEEE Transactions on Neural Networks and Learning Systems", "IEEE Access",
+                 "Big Data Research", "IEEE Transactions on Circuits and Systems for Video Technology",
+                 "IEEE Transactions on Industrial Informatics", "ACM Computing Surveys",
+                 "Transactions on Machine Learning Research", "Frontiers in Computer Science")
+# Manuscript numbers are confidential to the review process: never public.
+MANUSCRIPT_ID = re.compile(r"\b(?:BDR-D-\d|TNNLS-20\d\d|TCSVT-\d|CSUR-20\d\d|TII-\d\d-|Access-20\d\d-\d)")
+PROFILE_SAME_AS = ("orcid.org/0009-0007-2380-1416", "scholar.google.com/citations?user=WmbsqpYAAAAJ",
+                   "linkedin.com/in/shivamnegi", "github.com/shivamnegi92")
 
 # Visual reference: https://www.sh-reya.com/ (quiet academic homepage).
 TOKENS_CSS = ROOT / "css/tokens.css"
@@ -219,6 +230,52 @@ class SharedThemeTests(unittest.TestCase):
         for anchor in re.findall(r'href="\.\./#([\w-]+)"', self.writing):
             self.assertIn(anchor, home_ids, f"writing page links to missing #{anchor}")
         self.assertNotIn('#research"', self.writing)
+
+
+class ResearcherProfileTests(unittest.TestCase):
+    """Verifiable research record: reviewing, honest publication labels, linked identity."""
+
+    def setUp(self):
+        self.html, self.page = parse()
+
+    def section(self, section_id: str) -> str:
+        match = re.search(rf'<section id="{section_id}".*?</section>', self.html, re.S)
+        self.assertIsNotNone(match, f"no section #{section_id}")
+        return match.group(0)
+
+    def test_peer_review_lists_every_venue(self):
+        review = self.section("review")
+        for venue in REVIEW_VENUES:
+            self.assertIn(venue, review, f"review venue missing: {venue}")
+
+    def test_no_manuscript_identifiers(self):
+        self.assertIsNone(MANUSCRIPT_ID.search(self.html), "confidential manuscript ID on page")
+
+    def test_preprints_kept_apart_from_published_papers(self):
+        pubs = self.section("publications")
+        published = re.search(r'<ol class="pubs" id="published">.*?</ol>', pubs, re.S)
+        preprints = re.search(r'<ol class="pubs" id="preprints">.*?</ol>', pubs, re.S)
+        self.assertIsNotNone(published, "no published-papers list")
+        self.assertIsNotNone(preprints, "no preprints list")
+        self.assertIn("10.1007/978-3-031-98565-2_52", published.group(0))
+        for preprint in ("arxiv.org", "zenodo"):
+            self.assertNotIn(preprint, published.group(0), f"{preprint} listed as published")
+            self.assertIn(preprint, preprints.group(0))
+
+    def test_person_structured_data(self):
+        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S)
+        self.assertIsNotNone(block, "no JSON-LD")
+        person = json.loads(block.group(1))
+        self.assertEqual(person["@type"], "Person")
+        self.assertEqual(person["name"], "Shivam Negi")
+        same_as = " ".join(person["sameAs"])
+        for profile in PROFILE_SAME_AS:
+            self.assertIn(profile, same_as)
+
+    def test_research_leads_the_page(self):
+        sidebar = re.search(r'<aside class="sidebar".*?</aside>', self.html, re.S).group(0)
+        self.assertLess(sidebar.index("Research interests"), sidebar.index("Mentoring"))
+        self.assertNotIn("callout-cta", self.html, "newsletter pitch should not precede the bio")
 
 
 class HygieneTests(unittest.TestCase):

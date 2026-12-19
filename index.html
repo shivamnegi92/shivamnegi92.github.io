@@ -10,6 +10,30 @@
   <meta property="og:description" content="AI researcher and Principal Data Scientist: evaluation of voice agents, small language models and open AI education.">
   <meta property="og:image" content="https://shivamnegi92.github.io/img/about.jpg">
   <link rel="canonical" href="https://shivamnegi92.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shivam Negi",
+    "url": "https://shivamnegi92.github.io/",
+    "image": "https://shivamnegi92.github.io/img/about.jpg",
+    "email": "mailto:shivamnegi92@gmail.com",
+    "jobTitle": "Principal Data Scientist",
+    "worksFor": {"@type": "Organization", "name": "Walmart Global Tech"},
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "Northeastern University"},
+      {"@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology"}
+    ],
+    "knowsAbout": ["Evaluation of AI systems", "Real-time voice agents", "Small language models", "Agent memory"],
+    "sameAs": [
+      "https://orcid.org/0009-0007-2380-1416",
+      "https://scholar.google.com/citations?user=WmbsqpYAAAAJ",
+      "https://www.linkedin.com/in/shivamnegi/",
+      "https://github.com/shivamnegi92",
+      "https://huggingface.co/Shivamnegi92"
+    ]
+  }
+  </script>
   <link rel="alternate" type="application/rss+xml" title="Shivam Negi: writing" href="writing/feed.xml">
   <meta name="theme-color" content="#fdfcfa">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238b5a3c'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='15' fill='white' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
@@ -55,6 +79,14 @@
       <a href="https://huggingface.co/Shivamnegi92">Hugging Face</a>
     </p>
 
+    <h2>Research interests</h2>
+    <ul>
+      <li>Evaluation of AI systems</li>
+      <li>Real-time voice agents</li>
+      <li>Small language models</li>
+      <li>Agent memory and state</li>
+    </ul>
+
     <h2>Mentoring</h2>
     <ul>
       <li>102 sessions since 2023, rated 4.8/5 from 19 ratings on <a href="https://topmate.io/shivam_negi_data">Topmate</a></li>
@@ -72,11 +104,6 @@
 
   <!-- ============ MAIN COLUMN ============ -->
   <div class="content">
-    <div class="callout callout-cta">
-      <p><strong>AI CoreLoop newsletter.</strong> Practical AI with less hype. New guides land there first.</p>
-      <a class="button" href="https://shivamnegidata.substack.com/">Subscribe on Substack</a>
-    </div>
-
     <section id="about" aria-label="About">
       <p>I am an AI researcher and Principal Data Scientist at Walmart Global Tech in Bentonville, Arkansas. I work on
         two questions: how to tell whether an AI system actually works, and how to make small language models fast and
@@ -98,6 +125,7 @@
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title">Recent news</h2>
       <ul class="news">
+        <li><span class="when">Dec 2026</span> Completed 19 manuscript reviews since November for eight venues, including IEEE TNNLS, IEEE TCSVT and ACM Computing Surveys (<a href="#review">peer review</a>).</li>
         <li><span class="when">Dec 2026</span> Released two free learning resources: the interactive <a href="field-guide/">AI Builder's Field Guide</a> and a printable <a href="files/practical-ai-engineer-roadmap.pdf">Practical AI Engineer Roadmap</a>.</li>
         <li><span class="when">Nov 2026</span> Published <a href="writing/">ten new book reviews</a>, from <i>LLM Engineer's Handbook</i> to <i>Agentic Design Patterns</i>, each with diagrams.</li>
         <li><span class="when">Oct 2026</span> Invited virtual talk, <i>From Models to AI Agents: Building Enterprise AI That Works</i>, at the MSBA &amp; AI Virtual Analytics Symposium, University of Texas at Dallas.</li>
@@ -110,19 +138,8 @@
 
     <section id="publications" aria-labelledby="pubs-title">
       <h2 id="pubs-title">Selected publications</h2>
-      <ol class="pubs">
-        <li class="pub">
-          <a class="pub-title" href="https://arxiv.org/abs/2609.30798">Evaluating Real-Time Voice Agents: From Component Quality to Grounded Outcomes</a>
-          <span class="authors"><strong>Shivam Negi</strong>, Arpit Rawat, Rashi Jain</span>
-          <span class="venue"><em>arXiv preprint 2609.30798</em>, 2026</span>
-          <span class="pub-links">[<a href="https://arxiv.org/pdf/2609.30798">pdf</a>] [<a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">code</a>] [<button type="button" class="cite" data-key="negi2026voiceagents">bibtex</button>]</span>
-        </li>
-        <li class="pub">
-          <a class="pub-title" href="https://doi.org/10.5281/zenodo.22924302">Voice Agent Evaluation Corpus and the TRG Reporting Standard</a>
-          <span class="authors"><strong>Shivam Negi</strong></span>
-          <span class="venue"><em>Zenodo dataset</em>, 2026. 140 hash-audited sources, TRG template and validator.</span>
-          <span class="pub-links">[<a href="https://github.com/shivamnegi92/voice-agent-eval-corpus/releases/tag/v1.2.0">v1.2.0</a>] [<button type="button" class="cite" data-key="negi2026corpus">bibtex</button>]</span>
-        </li>
+      <h3>Published papers</h3>
+      <ol class="pubs" id="published">
         <li class="pub">
           <a class="pub-title" href="https://doi.org/10.1007/978-3-031-98565-2_52">Leveraging Vision Transformers for Early Detection of Oral Cancer: A Deep Learning Approach to Medical Imaging</a>
           <span class="authors">Manjeet Soni, <strong>Shivam Negi</strong>, Sunita Varma, Ashish Jain, Ajay Parihar</span>
@@ -148,6 +165,22 @@
           <span class="pub-links">[<button type="button" class="cite" data-key="pamulaparthyvenkata2024genbi">bibtex</button>]</span>
         </li>
       </ol>
+      <h3>Preprints and datasets</h3>
+      <p class="note">Public research outputs that have not been through journal or conference peer review.</p>
+      <ol class="pubs" id="preprints">
+        <li class="pub">
+          <a class="pub-title" href="https://arxiv.org/abs/2609.30798">Evaluating Real-Time Voice Agents: From Component Quality to Grounded Outcomes</a>
+          <span class="authors"><strong>Shivam Negi</strong>, Arpit Rawat, Rashi Jain</span>
+          <span class="venue"><em>arXiv preprint 2609.30798</em>, 2026</span>
+          <span class="pub-links">[<a href="https://arxiv.org/pdf/2609.30798">pdf</a>] [<a href="https://github.com/shivamnegi92/voice-agent-eval-corpus">code</a>] [<button type="button" class="cite" data-key="negi2026voiceagents">bibtex</button>]</span>
+        </li>
+        <li class="pub">
+          <a class="pub-title" href="https://doi.org/10.5281/zenodo.22924302">Voice Agent Evaluation Corpus and the TRG Reporting Standard</a>
+          <span class="authors"><strong>Shivam Negi</strong></span>
+          <span class="venue"><em>Zenodo dataset</em>, 2026. 140 hash-audited sources, TRG template and validator.</span>
+          <span class="pub-links">[<a href="https://github.com/shivamnegi92/voice-agent-eval-corpus/releases/tag/v1.2.0">v1.2.0</a>] [<button type="button" class="cite" data-key="negi2026corpus">bibtex</button>]</span>
+        </li>
+      </ol>
       <p class="note">All entries in one file: <a href="citations.bib">citations.bib</a>. Full list on <a href="https://scholar.google.com/citations?user=WmbsqpYAAAAJ">Google Scholar</a>.</p>
     </section>
 
@@ -163,11 +196,26 @@
       </ul>
     </section>
 
+    <section id="review" aria-labelledby="review-title">
+      <h2 id="review-title">Peer review</h2>
+      <p>Between November and December 2026 I completed 19 manuscript reviews for these journals:</p>
+      <ul class="venues">
+        <li>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</li>
+        <li>IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>
+        <li>IEEE Transactions on Industrial Informatics (TII)</li>
+        <li>ACM Computing Surveys</li>
+        <li>Transactions on Machine Learning Research (TMLR)</li>
+        <li>IEEE Access</li>
+        <li>Big Data Research (Elsevier)</li>
+        <li>Frontiers in Computer Science</li>
+      </ul>
+    </section>
+
     <section id="speaking" aria-labelledby="speaking-title">
-      <h2 id="speaking-title">Talks and service</h2>
+      <h2 id="speaking-title">Talks and press</h2>
       <p><i>Invited talks:</i> University of Texas at Dallas, MSBA &amp; AI Virtual Analytics Symposium (2026); SGSITS Indore, MCA programme (2026); IEEE-VIT Student Branch, Alumni Expert Speaker (2026); Northeastern University, <i>Roadmap to Generative AI</i> (2024).</p>
-      <p><i>Media:</i> <a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">A Journey in Data Science and Analytics</a>, Northeastern University College of Engineering (2024).</p>
-      <p><i>Membership:</i> IEEE.</p>
+      <p><i>Press:</i> <a href="https://coe.northeastern.edu/news/a-journey-in-data-science-and-analytics/">A Journey in Data Science and Analytics</a>, Northeastern University College of Engineering (2024).</p>
+      <p><i>Membership:</i> Member, IEEE.</p>
     </section>
 
     <section id="career" aria-labelledby="career-title">
@@ -188,7 +236,8 @@
         email me at <a href="mailto:shivamnegi92@gmail.com">shivamnegi92@gmail.com</a>. For mentoring and career questions,
         please <a href="https://topmate.io/shivam_negi_data">book a session on Topmate</a> so I can give your question proper time.
         You can also find me on <a href="https://www.linkedin.com/in/shivamnegi/">LinkedIn</a> and
-        <a href="https://www.instagram.com/shivamnegi.ai/">Instagram</a>.</p>
+        <a href="https://www.instagram.com/shivamnegi.ai/">Instagram</a>, and new guides go out first in my
+        <a href="https://shivamnegidata.substack.com/">AI CoreLoop newsletter</a>.</p>
     </div>
   </div>
 </main>
