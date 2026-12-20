@@ -20,8 +20,14 @@ publishers and platforms where work appears and imply no endorsement.
   symposium slide cover. Institution: https://www.utdallas.edu/.
 - **SGSITS:** isolated institutional image extracted from the expert-lecture
   recognition letter. Institution: https://www.sgsits.ac.in/.
-- **IEEE-VIT Student Branch:** identified with the IEEE mark and a visible host
-  label, not a recreated university logo.
+- **VIT (Vellore Institute of Technology):** official header artwork from
+  https://vit.ac.in/wp-content/uploads/2023/06/header-logo-1536x453.webp,
+  captured in the browser and cropped to the image bounds. The original white
+  artwork's alpha was recovered from the uniform image-viewer gray matte; the
+  white-on-transparent result is displayed on a dark plate. Stored as a local
+  PNG, not a recreated wordmark. Source page:
+  https://vit.ac.in/. Used on the IEEE-VIT Student Branch engagement alongside
+  the IEEE mark and a visible host label.
 
 Only institutional artwork is included, not source correspondence, certificates,
 slide content, signatures, contact details or private document metadata.

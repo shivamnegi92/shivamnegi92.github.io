@@ -141,6 +141,18 @@ class ContentPolicyTests(unittest.TestCase):
             self.assertIsNone(re.search(rf"\b{re.escape(term)}\b", text),
                               f"banned term on public page: {term!r}")
 
+    def test_employer_is_walmart_without_an_inferred_division(self):
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertIn("Principal Data Scientist at Walmart in", html)
+        self.assertIn("<b>Walmart</b>", html)
+        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        person = json.loads(block.group(1))
+        self.assertEqual(person["worksFor"]["name"], "Walmart")
+
+    def test_no_incorrect_global_tech_affiliation_on_public_pages(self):
+        for path in ROOT.rglob("*.html"):
+            self.assertNotIn("global tech", path.read_text(encoding="utf-8").lower(), str(path))
+
     def test_key_public_facts_present(self):
         html = INDEX.read_text(encoding="utf-8")
         for fact in ("arxiv.org/abs/2609.30798", "10.5281/zenodo.22924302",
@@ -341,6 +353,22 @@ class CollaborationLogoTests(unittest.TestCase):
         for stem in ("ut-dallas", "sgsits", "ieee", "northeastern"):
             self.assertRegex(speaking, rf'src="img/logos/{stem}\.(?:svg|png|webp)"')
         self.assertNotIn('class="monogram"', speaking)
+
+    def test_ieee_vit_card_and_host_strip_include_the_vit_logo(self):
+        speaking = self.section("speaking")
+        card = next(card for card in re.findall(
+            r'<li class="card talk-card">.*?</li>', speaking, re.S)
+            if "IEEE-VIT Student Branch" in card)
+        self.assertIn('src="img/logos/vit.png"', card)
+        self.assertIn('src="img/logos/ieee.svg"', card)
+        strip = re.search(r'<ul class="host-strip">.*?</ul>', self.html, re.S).group(0)
+        self.assertIn('src="img/logos/vit.png"', strip)
+        self.assertIn('class="institution-logo logo-white-wordmark"', card)
+        self.assertIn('class="institution-logo logo-white-wordmark"', strip)
+        css = (ROOT / "css/site.css").read_text(encoding="utf-8")
+        style = re.search(r'(?m)^\.logo-white-wordmark\s*\{([^}]+)\}', css)
+        self.assertIsNotNone(style, "white wordmark needs an explicit dark plate")
+        self.assertIn("background: var(--text)", style.group(1))
 
     def test_five_completed_talks_including_mauritius(self):
         speaking = self.section("speaking")

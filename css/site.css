@@ -158,6 +158,7 @@ span.pub-title { color: var(--text); }
 .institution-brand { min-height: 76px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .institution-logo { display: block; width: 160px; height: 56px; max-width: 100%; object-fit: contain; object-position: left center; }
 .logo-on-dark { width: 64px; height: 64px; padding: 12px; border-radius: 4px; background: var(--text); }
+.logo-white-wordmark { padding: 8px; border-radius: 4px; background: var(--text); }
 .content .card .card-title { font: 600 15px/1.5 var(--sans); margin: 0; }
 .content .card .role-label { color: var(--link); font-size: 13px; font-weight: 600; margin: 6px 0; }
 .talk-card .when { display: block; margin: 6px 0; }

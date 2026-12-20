@@ -80,6 +80,30 @@ with sync_playwright() as p:
     if focus["style"] == "none" or focus["width"] < 2:
         failures.append("navigation keyboard focus has no visible outline")
 
+    # The official VIT artwork is white: require real transparency and a dark plate.
+    for logo in page.locator('img[src="img/logos/vit.png"]').all():
+        logo.scroll_into_view_if_needed()
+        appearance = logo.evaluate("""async image => {
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0);
+            const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+            let transparent = false, white = false;
+            for (let index = 0; index < pixels.length; index += 4) {
+                if (pixels[index + 3] === 0) transparent = true;
+                if (pixels[index + 3] === 255 && pixels[index] > 245) white = true;
+            }
+            const background = getComputedStyle(image).backgroundColor;
+            return {transparent, white, background};
+        }""")
+        if not appearance["transparent"] or not appearance["white"]:
+            failures.append("VIT artwork is not white on transparent; viewer matte may remain")
+        if appearance["background"] != "rgb(26, 26, 26)":
+            failures.append("white VIT artwork is missing its dark background")
+
     failures += [f"console error: {e}" for e in errors]
     browser.close()
 
