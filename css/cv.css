@@ -1,0 +1,63 @@
+/* Research CV: local system-font fallbacks; shared academic colour tokens. */
+* { box-sizing: border-box; }
+html { color: var(--text); background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+main { max-width: 53rem; margin: 2.5rem auto; padding: 0 1.5rem; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+h1, h2 { color: var(--text); font-family: var(--serif); font-weight: 500; }
+h1 { margin: 0; font-size: 2.15rem; line-height: 1.2; }
+h2 {
+  font-size: 1.2rem;
+  margin: 1.35rem 0 0.6rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.2rem;
+}
+p { margin: 0.25rem 0; }
+a { color: var(--link); text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.subtitle { font-family: var(--serif); font-size: 1.1rem; margin: 0.4rem 0; }
+.contact { margin-top: 0.5rem; }
+.download { margin-top: 0.6rem; }
+ul, ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+li { margin-bottom: 0.65rem; }
+.entry-title { font-weight: 600; color: var(--text); }
+.publication p, .talk p { margin: 0; }
+.status { font-style: italic; }
+.experience .when { font-weight: 600; white-space: nowrap; }
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -8rem;
+  background: var(--bg);
+  padding: 0.5rem;
+}
+.skip-link:focus { top: 0.5rem; }
+@media (max-width: 400px) {
+  body { font-size: 0.9rem; }
+  main { margin: 1.5rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.8rem; }
+}
+@page { size: letter; margin: 0.6in 0.65in; }
+@media print {
+  html, body { background: white; color: #111; }
+  body { font-size: 9.5pt; line-height: 1.3; }
+  main { max-width: none; margin: 0; padding: 0; }
+  header { padding-bottom: 0.09in; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 12pt; margin-top: 0.16in; margin-bottom: 0.06in; }
+  .subtitle { font-size: 11pt; margin: 0.04in 0; }
+  .contact { margin-top: 0.04in; }
+  p { orphans: 2; widows: 2; }
+  li { margin-bottom: 0.07in; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, .entry-title { break-after: avoid; page-break-after: avoid; }
+  header, li { break-inside: avoid; page-break-inside: avoid; }
+  .download, .skip-link { display: none; }
+}
